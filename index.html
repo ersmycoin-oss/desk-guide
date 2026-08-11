@@ -1,0 +1,2235 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Книга продаж — рабочая версия для стажёра</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="yandex" content="none">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Внутренний обучающий материал.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏢</text></svg>">
+<style>*{box-sizing:border-box}body{margin:0}</style>
+</head>
+<body>
+<style>
+/* ============ tokens: light is the bare :root ============ */
+:root {
+  --ground:      #FAF6F7;
+  --surface:     #FFFFFF;
+  --surface-2:   #F3EDEF;
+  --ink:         #1C1016;
+  --ink-soft:    #4A3841;
+  --muted:       #6B5A62;
+  --line:        rgba(28, 16, 22, 0.13);
+  --line-soft:   rgba(28, 16, 22, 0.07);
+
+  --brand:       #960047;
+  --brand-ink:   #FFFFFF;
+  --brand-wash:  rgba(150, 0, 71, 0.07);
+  --brand-edge:  rgba(150, 0, 71, 0.22);
+
+  --accent:      #C24500;
+  --accent-pure: #FF5E01;
+  --accent-wash: rgba(255, 94, 1, 0.09);
+
+  --teal:        #036E71;
+  --teal-wash:   rgba(1, 190, 194, 0.12);
+  --teal-edge:   rgba(3, 110, 113, 0.28);
+
+  --flag:        #8A6A00;
+  --flag-wash:   rgba(255, 203, 5, 0.24);
+  --flag-edge:   rgba(160, 124, 0, 0.4);
+
+  --shadow:      0 1px 2px rgba(28,16,22,.05), 0 8px 24px -12px rgba(28,16,22,.16);
+  --radius:      14px;
+  --radius-s:    9px;
+
+  --f-ui:  -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --f-say: Georgia, "PT Serif", "Times New Roman", serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground:      #150F13;
+    --surface:     #1F1720;
+    --surface-2:   #2A202A;
+    --ink:         #F4ECEF;
+    --ink-soft:    #DCCED5;
+    --muted:       #A6929B;
+    --line:        rgba(244, 236, 239, 0.15);
+    --line-soft:   rgba(244, 236, 239, 0.08);
+
+    --brand:       #F0538F;
+    --brand-ink:   #2A0016;
+    --brand-wash:  rgba(240, 83, 143, 0.12);
+    --brand-edge:  rgba(240, 83, 143, 0.32);
+
+    --accent:      #FF9152;
+    --accent-pure: #FF7A33;
+    --accent-wash: rgba(255, 122, 51, 0.13);
+
+    --teal:        #3ED6D9;
+    --teal-wash:   rgba(62, 214, 217, 0.11);
+    --teal-edge:   rgba(62, 214, 217, 0.3);
+
+    --flag:        #FFD84D;
+    --flag-wash:   rgba(255, 216, 77, 0.13);
+    --flag-edge:   rgba(255, 216, 77, 0.32);
+
+    --shadow:      0 1px 2px rgba(0,0,0,.35), 0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+
+:root[data-theme="dark"] {
+  --ground:      #150F13;
+  --surface:     #1F1720;
+  --surface-2:   #2A202A;
+  --ink:         #F4ECEF;
+  --ink-soft:    #DCCED5;
+  --muted:       #A6929B;
+  --line:        rgba(244, 236, 239, 0.15);
+  --line-soft:   rgba(244, 236, 239, 0.08);
+
+  --brand:       #F0538F;
+  --brand-ink:   #2A0016;
+  --brand-wash:  rgba(240, 83, 143, 0.12);
+  --brand-edge:  rgba(240, 83, 143, 0.32);
+
+  --accent:      #FF9152;
+  --accent-pure: #FF7A33;
+  --accent-wash: rgba(255, 122, 51, 0.13);
+
+  --teal:        #3ED6D9;
+  --teal-wash:   rgba(62, 214, 217, 0.11);
+  --teal-edge:   rgba(62, 214, 217, 0.3);
+
+  --flag:        #FFD84D;
+  --flag-wash:   rgba(255, 216, 77, 0.13);
+  --flag-edge:   rgba(255, 216, 77, 0.32);
+
+  --shadow:      0 1px 2px rgba(0,0,0,.35), 0 10px 28px -14px rgba(0,0,0,.7);
+}
+
+/* ============ base ============ */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font-family: var(--f-ui);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4 { text-wrap: balance; margin: 0; line-height: 1.18; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: var(--brand); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 4px; }
+
+/* ============ shell ============ */
+.wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 16px 108px;
+  gap: 0;
+}
+
+.col { min-width: 0; display: flex; flex-direction: column; gap: 44px; }
+
+/* ============ nav ============ */
+.rail {
+  position: fixed;
+  z-index: 40;
+  left: 0; right: 0; bottom: 0;
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line);
+}
+.rail::-webkit-scrollbar { display: none; }
+
+.rail a {
+  flex: 0 0 auto;
+  display: block;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  color: var(--ink-soft);
+  background: var(--surface-2);
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.rail a:hover { border-color: var(--brand-edge); color: var(--brand); }
+.rail a .n {
+  font-variant-numeric: tabular-nums;
+  color: var(--brand);
+  margin-right: 6px;
+  font-weight: 700;
+}
+
+/* ============ masthead ============ */
+.mast {
+  padding: 46px 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.brandbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand);
+}
+.brandbar::after {
+  content: "";
+  flex: 1 0 90px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand) 0 34%, var(--accent-pure) 34% 67%, var(--teal) 67% 100%);
+  opacity: .85;
+}
+
+.mast h1 {
+  font-size: clamp(34px, 8.5vw, 60px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+.mast .sub {
+  font-size: clamp(16px, 4vw, 19px);
+  color: var(--muted);
+  max-width: 60ch;
+}
+
+.facts { display: flex; flex-wrap: wrap; gap: 8px; }
+.fact {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.fact b {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ module + block ============ */
+.mod { scroll-margin-top: 18px; display: flex; flex-direction: column; gap: 18px; }
+
+.mod > header {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 22px;
+  border-top: 3px solid var(--brand);
+}
+.mod > header .eyebrow {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.mod > header h2 { font-size: clamp(25px, 6vw, 34px); font-weight: 800; }
+.mod > header .lede { color: var(--muted); font-size: 16px; max-width: 66ch; }
+
+.blk {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scroll-margin-top: 18px;
+}
+.blk > h3 { font-size: 20px; font-weight: 750; }
+.blk > h4 {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.blk p { max-width: 68ch; }
+.blk .txt { color: var(--ink-soft); }
+
+.src {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+
+.hd { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: space-between; }
+.hd h3 { font-size: 20px; font-weight: 750; }
+
+/* ============ plain lists ============ */
+.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.list > li { position: relative; padding-left: 20px; color: var(--ink-soft); }
+.list > li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 10px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--brand);
+  opacity: .55;
+}
+.list--tick > li::before {
+  content: "✓";
+  width: auto; height: auto;
+  top: 0; left: 0;
+  background: none;
+  color: var(--teal);
+  font-weight: 800;
+  opacity: 1;
+}
+
+/* ============ numbered rules ============ */
+.rules { margin: 0; padding: 0; list-style: none; counter-reset: r; display: grid; gap: 10px; }
+.rules > li {
+  counter-increment: r;
+  position: relative;
+  padding: 13px 14px 13px 50px;
+  border-radius: var(--radius-s);
+  background: var(--brand-wash);
+  border: 1px solid var(--brand-edge);
+  color: var(--ink-soft);
+}
+.rules > li::before {
+  content: counter(r);
+  position: absolute;
+  left: 12px; top: 12px;
+  width: 26px; height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-size: 13px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.rules b { color: var(--ink); }
+
+/* ============ dialogue script ============ */
+.script { display: flex; flex-direction: column; gap: 9px; }
+.line {
+  max-width: 88%;
+  padding: 11px 15px;
+  border-radius: 15px;
+  font-family: var(--f-say);
+  font-size: 15.5px;
+  line-height: 1.55;
+}
+.line--b {
+  align-self: flex-start;
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-bottom-left-radius: 4px;
+}
+.line--b b { color: inherit; }
+.line--c {
+  align-self: flex-end;
+  background: var(--surface-2);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-bottom-right-radius: 4px;
+}
+.line--note {
+  align-self: center;
+  max-width: 100%;
+  font-family: var(--f-ui);
+  font-size: 12.5px;
+  font-style: italic;
+  color: var(--muted);
+  background: none;
+  padding: 2px 0;
+  text-align: center;
+}
+.who {
+  display: block;
+  font-family: var(--f-ui);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: .72;
+  margin-bottom: 3px;
+}
+
+/* ============ objection card ============ */
+.obj {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  overflow: hidden;
+  background: var(--surface);
+}
+.obj + .obj { margin-top: 10px; }
+.obj__q {
+  padding: 13px 15px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--line);
+  font-weight: 750;
+  font-size: 16.5px;
+  display: flex;
+  gap: 9px;
+  align-items: baseline;
+}
+.obj__q::before { content: "«"; color: var(--brand); font-size: 22px; font-weight: 800; line-height: 1; }
+.obj__body { padding: 14px 15px; display: flex; flex-direction: column; gap: 12px; }
+.tag {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+.tag--say { color: var(--brand); }
+.tag--why { color: var(--teal); }
+.tag--no  { color: var(--accent); }
+.say { font-family: var(--f-say); font-size: 15.5px; line-height: 1.6; color: var(--ink); }
+.say + .say { margin-top: 9px; padding-top: 9px; border-top: 1px dashed var(--line); }
+.why { font-size: 14.5px; color: var(--muted); }
+
+/* ============ editor note ============ */
+.ed {
+  border-left: 3px solid var(--teal);
+  background: var(--teal-wash);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  padding: 12px 14px;
+  font-size: 14.5px;
+  color: var(--ink-soft);
+}
+.ed b, .ed strong { color: var(--ink); }
+.ed::before {
+  content: "От редактора — этого нет в книге";
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 5px;
+}
+
+/* ============ warning ============ */
+.warn {
+  border-left: 3px solid var(--accent-pure);
+  background: var(--accent-wash);
+  border-radius: 0 var(--radius-s) var(--radius-s) 0;
+  padding: 12px 14px;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.warn b, .warn strong { color: var(--ink); }
+.warn::before {
+  content: "Красная линия";
+  display: block;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+
+/* ============ slot ============ */
+.slot {
+  display: inline-block;
+  min-width: 44px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--flag-wash);
+  border-bottom: 2px solid var(--flag-edge);
+  color: var(--flag);
+  font-weight: 700;
+  font-size: 0.92em;
+  font-family: var(--f-ui);
+}
+
+/* ============ stats ============ */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(146px, 1fr)); gap: 10px; }
+.stat {
+  padding: 14px;
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.stat .v {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.stat .k { font-size: 13px; color: var(--muted); line-height: 1.4; }
+
+/* ============ flow ============ */
+.flow { display: grid; gap: 8px; }
+.step {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 13px 14px;
+  border-radius: var(--radius-s);
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+}
+.step .i {
+  width: 30px; height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 9px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 800;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.step .t { font-weight: 700; font-size: 16px; }
+.step .d { font-size: 14px; color: var(--muted); }
+.step .lim {
+  display: inline-block;
+  margin-top: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-wash);
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+
+/* ============ checklist ============ */
+.check { display: flex; flex-direction: column; gap: 2px; }
+.check label {
+  display: flex;
+  gap: 11px;
+  align-items: flex-start;
+  padding: 9px 11px;
+  border-radius: var(--radius-s);
+  cursor: pointer;
+  font-size: 15px;
+  color: var(--ink-soft);
+}
+.check label:hover { background: var(--surface-2); }
+.check input { margin: 4px 0 0; accent-color: var(--brand); width: 17px; height: 17px; flex: 0 0 auto; }
+.check input:checked + span { color: var(--muted); text-decoration: line-through; text-decoration-color: var(--brand-edge); }
+
+/* ============ table ============ */
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-s); }
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 420px; }
+th, td { padding: 10px 13px; text-align: left; border-bottom: 1px solid var(--line-soft); vertical-align: top; }
+th {
+  background: var(--surface-2);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+tbody tr:last-child td { border-bottom: none; }
+td b { color: var(--ink); }
+.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ============ trainer / quiz ============ */
+details.dr {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-s);
+  background: var(--surface);
+  overflow: hidden;
+}
+details.dr + details.dr { margin-top: 9px; }
+details.dr > summary {
+  padding: 13px 15px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 16px;
+  list-style: none;
+  display: flex;
+  gap: 10px;
+  align-items: baseline;
+  background: var(--surface-2);
+}
+details.dr > summary::-webkit-details-marker { display: none; }
+details.dr > summary::after {
+  content: "показать ответ";
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--brand);
+  white-space: nowrap;
+}
+details.dr[open] > summary::after { content: "скрыть"; color: var(--muted); }
+details.dr .dr__in { padding: 14px 15px; display: flex; flex-direction: column; gap: 10px; }
+
+.quiz { display: flex; flex-direction: column; gap: 12px; }
+.q { border: 1px solid var(--line); border-radius: var(--radius-s); padding: 14px 15px; background: var(--surface); }
+.q .qt { font-weight: 700; font-size: 16px; margin-bottom: 10px; }
+.q .qt .qn { color: var(--brand); font-variant-numeric: tabular-nums; margin-right: 7px; }
+.opts { display: flex; flex-direction: column; gap: 6px; }
+.opts button {
+  text-align: left;
+  font: inherit;
+  font-size: 15px;
+  color: var(--ink-soft);
+  padding: 10px 13px;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  cursor: pointer;
+}
+.opts button:hover { border-color: var(--brand-edge); }
+.opts button.ok { background: var(--teal-wash); border-color: var(--teal-edge); color: var(--ink); font-weight: 650; }
+.opts button.no { background: var(--accent-wash); border-color: var(--accent); color: var(--ink); }
+.opts button[disabled] { cursor: default; }
+.qx {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--muted);
+  padding-left: 12px;
+  border-left: 2px solid var(--line);
+}
+.qx[hidden] { display: none; }
+
+.score {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  align-self: flex-start;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: var(--brand);
+  color: var(--brand-ink);
+  font-weight: 750;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============ cheat sheet ============ */
+.sheet {
+  background: var(--surface);
+  border: 2px solid var(--brand);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sheet h3 { font-size: 21px; font-weight: 800; }
+.sheet ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 5px; font-size: 15px; color: var(--ink-soft); }
+.sheet .mini { font-size: 13.5px; color: var(--muted); }
+
+/* ============ tools ============ */
+.tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+.btn:hover { border-color: var(--brand-edge); color: var(--brand); }
+.find {
+  font: inherit;
+  font-size: 14px;
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+}
+.find::placeholder { color: var(--muted); }
+
+mark { background: var(--flag-wash); color: var(--ink); border-radius: 3px; padding: 0 2px; }
+.hidden { display: none !important; }
+
+.foot {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ============ desktop ============ */
+@media (min-width: 1000px) {
+  .wrap {
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 40px;
+    padding-bottom: 60px;
+  }
+  .rail {
+    position: sticky;
+    top: 20px;
+    bottom: auto;
+    left: auto; right: auto;
+    align-self: start;
+    grid-column: 1;
+    flex-direction: column;
+    overflow-x: visible;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .rail a { white-space: normal; }
+  .col { grid-column: 2; }
+  .blk { padding: 26px; }
+  .mast { padding-top: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+html { scroll-behavior: smooth; }
+</style>
+
+<div class="wrap">
+
+<nav class="rail" aria-label="Разделы">
+  <a href="#m0"><span class="n">0</span>Старт</a>
+  <a href="#m1"><span class="n">1</span>Компания и услуга</a>
+  <a href="#m2"><span class="n">2</span>Рынок в цифрах</a>
+  <a href="#m3"><span class="n">3</span>Путь до договора</a>
+  <a href="#m4"><span class="n">4</span>Объект в работе</a>
+  <a href="#m5"><span class="n">5</span>Арендатор и показы</a>
+  <a href="#m6"><span class="n">6</span>Тренажёр и тест</a>
+  <a href="#m7"><span class="n">7</span>Шпаргалка</a>
+</nav>
+
+<div class="col">
+
+  <header class="mast">
+    <div class="brandbar">Книга продаж · коммерческая недвижимость</div>
+    <h1>Как брокер доводит объект до сделки</h1>
+    <p class="sub">Полное содержание корпоративной книги продаж — пересобранное так, чтобы по нему можно было учиться и работать с телефона. Ни один пункт исходника не выброшен.</p>
+    <div class="facts">
+      <span class="fact"><b>43</b> слайда источника</span>
+      <span class="fact"><b>5</b> дней ввода в должность</span>
+      <span class="fact"><b>14</b> возражений с ответами</span>
+      <span class="fact"><b>20</b> вопросов теста</span>
+    </div>
+    <div class="tools">
+      <input class="find" id="find" type="search" placeholder="Поиск по книге: возражение, ставка, оферта…" aria-label="Поиск по книге">
+      <button class="btn" id="theme" type="button">Тема</button>
+      <button class="btn" id="reset" type="button">Сбросить отметки</button>
+    </div>
+  </header>
+
+  <section class="mod" id="m0">
+    <header>
+      <div class="eyebrow">Раздел 0</div>
+      <h2>Старт</h2>
+      <p class="lede">Как устроен материал и в каком порядке его проходить в первую неделю.</p>
+    </header>
+
+    <div class="blk">
+      <h3>Как читать эту книгу</h3>
+      <p class="txt">Здесь целиком лежит содержание корпоративной книги продаж. Ничего не сокращено: если в исходнике пункт был — он есть и здесь. Изменилась только подача, потому что в исходном файле диалоги были разрезаны на колонки, а схемы собраны картинками.</p>
+      <p class="txt">Ориентироваться помогают три пометки, и их стоит различать с первого дня:</p>
+      <ul class="list">
+        <li><b>Засечным шрифтом</b> набрано то, что произносится вслух: скрипты звонков, встреч и ответы на возражения. Это дословные формулировки из книги — их учат, а не пересказывают своими словами.</li>
+        <li><b>Бирюзовой врезкой «от редактора»</b> помечены пояснения, которых в книге нет. Это подсказки для новичка, а не корпоративный стандарт — на встрече с клиентом ссылаться на них нельзя.</li>
+        <li><span class="slot">жёлтый слот</span> — это пропуск, который в оригинале оставлен пустым: процент вознаграждения, срок договора, количество регионов. Их заполняет руководитель под конкретные условия, самому придумывать цифру нельзя.</li>
+      </ul>
+      <p class="txt">Каждый блок подписан номером слайда источника — по нему всегда можно вернуться к оригиналу и проверить формулировку.</p>
+    </div>
+
+    <div class="blk" id="program">
+      <div class="hd">
+        <h3>Программа первой недели</h3>
+        <span class="src">от редактора</span>
+      </div>
+      <div class="ed">Плана обучения в книге нет — это маршрут по её разделам, собранный для новичка. Порядок дней можно двигать, но день 2 не имеет смысла без дня 1: не зная продукта, звонить нельзя.</div>
+
+      <div class="flow">
+        <div class="step">
+          <div class="i">1</div>
+          <div>
+            <div class="t">Продукт и рынок</div>
+            <div class="d">Читать разделы 1 и 2. К концу дня отвечаешь без подглядывания: что мы продаём собственнику, чем эксклюзив отличается от обычного договора, за какие сроки уходит объект по рыночной цене.</div>
+            <span class="lim">Отработать: пересказать услугу вслух за 2 минуты</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="i">2</div>
+          <div>
+            <div class="t">Первый звонок</div>
+            <div class="d">Раздел 3 до первой встречи. Выучить порядок девяти вопросов и правило, почему «вы собственник?» спрашивают последним. Взять три реальных объявления и позвонить.</div>
+            <span class="lim">Отработать: 3 звонка по 5 минут</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="i">3</div>
+          <div>
+            <div class="t">Встречи и возражения</div>
+            <div class="d">Раздел 3 целиком плюс тренажёр возражений. Проговорить вслух ответы на «все работают на 50%», «я подумаю», «арендатор съедет». Разыграть встречу с коллегой в роли собственника.</div>
+            <span class="lim">Отработать: ролевая игра на две встречи</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="i">4</div>
+          <div>
+            <div class="t">Арендатор, входящие, показы</div>
+            <div class="d">Раздел 5. Разобрать три сценария входящего звонка и карточку запроса, собрать папку агента к показу. Понять, почему на показе не торгуются.</div>
+            <span class="lim">Отработать: принять 5 входящих под контролем наставника</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="i">5</div>
+          <div>
+            <div class="t">Документы, оферта, деньги</div>
+            <div class="d">Раздел 4. Выучить шесть правил работы с собственниками и порядок вручения оферты. Пройти тест из раздела 6 — это допуск к самостоятельной работе.</div>
+            <span class="lim">Отработать: тест без ошибок в правилах и цифрах</span>
+          </div>
+        </div>
+      </div>
+
+      <h4>Чек самопроверки за неделю</h4>
+      <div class="check">
+        <label><input type="checkbox" id="c-w1"><span>Могу назвать все услуги, которые компания оказывает собственнику, не заглядывая в текст</span></label>
+        <label><input type="checkbox" id="c-w2"><span>Знаю наизусть девять вопросов первого звонка и их порядок</span></label>
+        <label><input type="checkbox" id="c-w3"><span>Отвечаю на возражение о комиссии, не начиная торговаться</span></label>
+        <label><input type="checkbox" id="c-w4"><span>Помню сроки экспозиции для трёх ценовых сценариев, в аренде и в продаже</span></label>
+        <label><input type="checkbox" id="c-w5"><span>Знаю, что делать, если собственник отказывается подписывать акт показа</span></label>
+        <label><input type="checkbox" id="c-w6"><span>Прошёл тест и разобрал каждую ошибку по разделу</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m1">
+    <header>
+      <div class="eyebrow">Раздел 1</div>
+      <h2>Компания и услуга</h2>
+      <p class="lede">Что мы продаём, кому и на каких условиях. Пока это не отскакивает от зубов, звонить собственнику рано.</p>
+    </header>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Зачем эта книга</h3>
+        <span class="src">слайд 3</span>
+      </div>
+      <div class="say">«Если вы считаете, что компетенции стоят дорого, попробуйте некомпетентность, она обойдётся вам значительно дороже».</div>
+      <p class="txt" style="font-size:14px;color:var(--muted)">Йохан Стайель фон Хольстайн, предприниматель, основатель Icon media lab.</p>
+      <p class="txt">Книга продаж содержит рекомендации, подробные скрипты звонков и встреч, отработку возможных возражений при ведении переговоров с клиентами компании.</p>
+
+      <h4>Основные правила при работе с клиентами</h4>
+      <ul class="list">
+        <li>Эффективное решение задач наших клиентов лежит в основе профессиональных услуг компании: мы создаём и развиваем высокие стандарты оказания услуг на рынке коммерческой недвижимости и инвестиций.</li>
+        <li>Только оказывая качественную услугу и выполняя все свои обязательства на 100%, можно заложить долгосрочные партнёрские отношения с клиентами.</li>
+        <li>Профессионализм, стремление к совершенству, честность и открытость в отношении клиентов, знание всех тонкостей и деталей своей профессии и бесконечный действенный интерес к ней — то, на чём строится наш с вами успех.</li>
+        <li>Высокий доход брокера по недвижимости — лишь следствие высокого профессионализма и отношения к делу. Только ставя интересы клиента выше интересов команды и собственных, можно успешно работать на рынке.</li>
+        <li>Профессионалами не рождаются — ими становятся. Желание решать задачи клиентов компании, высокая эффективность, ответственность, инициативность и стремление к развитию — необходимые качества брокера.</li>
+        <li>Не бывает безвыходных ситуаций. Если вы не знаете, как лучше поступить в той или иной ситуации, помните: коллеги и команда всегда готовы помочь.</li>
+        <li>Ценности компании, кодекс свободы действий и профессионализм команды — ваши главные помощники на пути к успеху.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Наши продукты</h3>
+        <span class="src">слайд 4</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="v" style="font-size:18px">Брокеридж</div>
+          <div class="k">Агентские услуги: представление интересов собственника, представление интересов арендатора, развитие федеральных и региональных сетей</div>
+        </div>
+        <div class="stat">
+          <div class="v" style="font-size:18px">Консалтинг</div>
+          <div class="k">Разработка концепции объекта, предброкеридж, реконцепция</div>
+        </div>
+        <div class="stat">
+          <div class="v" style="font-size:18px">Инвестиции</div>
+          <div class="k">Инвестиции в недвижимость</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Брокеридж: что это такое</h3>
+        <span class="src">слайды 5–6</span>
+      </div>
+      <p class="txt">Брокеридж коммерческой недвижимости — поиск арендатора или покупателя на объект недвижимости. Мы предлагаем брокерские услуги по офисным, торговым, складским, промышленным объектам недвижимости и землям коммерческого назначения. Сделки проводим по двум направлениям.</p>
+
+      <h4>Направление 1. Интересы собственников, инвесторов, девелоперов</h4>
+      <p class="txt">Продаём или сдаём в аренду объекты коммерческой недвижимости по максимально возможной цене, сокращая временной простой объекта на 50–65%. Системный подход к маркетингу позволяет охватить наибольшую аудиторию и быстрее найти подходящего покупателя или арендатора. Учитывая интересы владельца недвижимости, мы реализуем следующий комплекс действий:</p>
+      <ul class="list">
+        <li>Сбор и обработка информации об объекте недвижимости.</li>
+        <li>Анализ конкурентной среды и рыночных цен для определения максимальной стоимости объекта.</li>
+        <li>Бесплатные консультации по качественной предпродажной подготовке объекта и ключевым моментам сделки.</li>
+        <li>Разработка и реализация индивидуального маркетингового плана по продвижению объекта на рынке.</li>
+        <li>Поиск потенциальных арендаторов и покупателей с использованием собственной базы и баз партнёрской сети.</li>
+        <li>Проведение презентаций и показов с потенциальными арендаторами и покупателями — для экономии времени собственника.</li>
+        <li>Проведение переговоров с арендаторами и покупателями с представлением интересов собственника.</li>
+        <li>Юридическое сопровождение сделки: разработка, корректировка и подготовка договора аренды или купли-продажи; подготовка и подача документов в Росреестр для регистрации сделки; юридические консультации.</li>
+        <li>Общее управление сделкой, подписание договора.</li>
+        <li>Отчёт о проделанной работе каждые две недели.</li>
+      </ul>
+
+      <h4>Направление 2. Интересы арендаторов и покупателей</h4>
+      <p class="txt">В рамках предоставления брокерских услуг арендаторам и покупателям реализуем следующие шаги:</p>
+      <ul class="list">
+        <li>Представление интересов арендатора, корректировка цены объекта в интересах арендатора.</li>
+        <li>Формирование заявки на коммерческую недвижимость с учётом всех требований и пожеланий арендатора, покупателя.</li>
+        <li>Мониторинг рынка на предмет подходящих объектов недвижимости, сбор информации согласно заявке.</li>
+        <li>Подбор объектов: предоставление списка недвижимости в течение двух рабочих дней с момента поступления заявки, с описанием и указанием технических характеристик объектов.</li>
+        <li>Показ объектов.</li>
+        <li>Юридическое сопровождение сделки: анализ договора аренды или купли-продажи, предоставленного собственником объекта; предпродажная подготовка документов; представительство интересов при регистрации сделки в Росреестре; бесплатные консультации.</li>
+        <li>Подписание договора аренды.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Что мы делаем для собственника</h3>
+        <span class="src">слайд 11</span>
+      </div>
+      <p class="txt">Мы работаем на основании агентского договора, в котором прописаны все права и обязательства.</p>
+      <ul class="list list--tick">
+        <li>Мониторинг рынка коммерческой недвижимости</li>
+        <li>Оценка объекта</li>
+        <li>Составляем индивидуальный маркетинговый план для экспозиции объекта</li>
+        <li>Рекомендации по предпродажной подготовке</li>
+        <li>Размещение баннеров на объекте</li>
+        <li>Разработка презентационных материалов: карточка объекта, презентация</li>
+        <li>Реализация маркетинговой кампании и адресное предложение потенциальным арендаторам и покупателям</li>
+        <li>Проводим показы и презентации объекта</li>
+        <li>Поиск арендаторов и покупателей, удовлетворяющих целям собственника</li>
+        <li>Подключаем субагентов к реализации объекта</li>
+        <li>Проведение переговоров, отстаивание позиции собственника</li>
+        <li>Юридическое сопровождение сделки</li>
+      </ul>
+      <div class="ed">Этот список — твой главный аргумент в ответ на «а за что я плачу». Двенадцать пунктов, каждый из которых собственник иначе делал бы сам. Выучи его первым.</div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Эксклюзивный договор</h3>
+        <span class="src">слайд 7</span>
+      </div>
+      <p class="txt">Эксклюзивный договор — это договор между владельцем недвижимости, желающим её продать, и компанией, которая обязуется продать эту недвижимость в разумные сроки, с наибольшей выгодой и безопасностью для клиента. При заключении такого договора компания получает исключительное право обслуживания данного клиента в течение срока действия договора.</p>
+      <p class="txt">За собственником остаётся право продать объект, но в случае продажи объекта в срок действия договора мы получаем комиссию, прописанную в договоре, сопроводив весь переговорный процесс и заключение сделки.</p>
+
+      <h4>Что компания делает при заключении эксклюзивного договора</h4>
+      <ul class="list">
+        <li>Делаем оценку объекта сравнительным и доходным методом.</li>
+        <li>Разрабатываем полный пакет маркетинговых материалов: презентация, карточка компании, баннеры.</li>
+        <li>Маркетинговый план с более чем 15 площадками по коммерческой недвижимости — для лучшего позиционирования объекта.</li>
+        <li>Ежемесячный отчёт о работе с объектом, корректировки и рекомендации.</li>
+        <li>Даём рекомендации по предпродажной подготовке объекта.</li>
+        <li>Работаем только с профессиональными партнёрами, субагентами и компаниями региона.</li>
+        <li>Привлекаем покупателей из других регионов через субагентскую схему.</li>
+        <li>Квалифицируем покупателей, чтобы убедиться, что они финансово способны купить.</li>
+        <li>Ведём переговоры в интересах собственника, чтобы достичь самой высокой цены.</li>
+        <li>Готовим полный комплект документации для сделки и сопровождаем сделку «под ключ».</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Вопросы, которые задают чаще всего</h3>
+        <span class="src">слайды 7–8</span>
+      </div>
+
+      <details class="dr">
+        <summary>Какая недвижимость считается коммерческой?</summary>
+        <div class="dr__in">
+          <p class="txt">Коммерческой недвижимостью принято считать различные здания, сооружения, земельные участки, которые используются для ведения коммерческой деятельности с целью получения прибыли или роста капитала, а также дохода от сдачи площадей в аренду или инвестиционного дохода.</p>
+          <p class="txt">Объектами коммерческой недвижимости являются офисные здания, объекты промышленности, гостиницы, торговые центры, магазины, сельскохозяйственные предприятия, склады и гаражи.</p>
+        </div>
+      </details>
+
+      <details class="dr">
+        <summary>Можно ли продавать офис, который сдаётся в аренду?</summary>
+        <div class="dr__in">
+          <p class="txt">Можно продать офис, находящийся в аренде, предварительно уведомив арендатора. В таком случае все права и обязанности по договору аренды перейдут к новому собственнику. Новому собственнику важно заранее ознакомиться с договором аренды.</p>
+          <p class="txt">В случае, если помещение планируется использовать под собственные нужды, следует ознакомиться с пунктами о расторжении договора аренды.</p>
+        </div>
+      </details>
+
+      <details class="dr">
+        <summary>На какой срок заключается договор аренды?</summary>
+        <div class="dr__in">
+          <p class="txt">В большинстве случаев договор аренды заключается сроком на 11 месяцев. По истечении срока действия договора, в зависимости от его содержания, он либо пролонгируется, либо перезаключается на новый срок.</p>
+          <p class="txt">Также возможно заключить долгосрочный договор аренды, сроком свыше 11 месяцев: 3, 5, 10 и более лет. Долгосрочный договор аренды регистрируется в регистрационной палате, за регистрацию взимается государственная пошлина. В условиях долгосрочного договора обязательно учитывается ежегодная индексация арендной платы.</p>
+        </div>
+      </details>
+
+      <details class="dr">
+        <summary>Кто платит комиссию — собственник или арендатор?</summary>
+        <div class="dr__in">
+          <p class="txt">Оплату услуг агентства по поиску арендаторов берут на себя собственники: для арендатора и покупателя услуги бесплатны.</p>
+          <p class="txt">Исключение составляют особые случаи — сетевые компании, постоянно находящиеся в поиске объектов недвижимости, или иные компании, заключившие с нами договор на поиск объекта недвижимости.</p>
+        </div>
+      </details>
+
+      <details class="dr">
+        <summary>Коммунально-эксплуатационные платежи — что это такое?</summary>
+        <div class="dr__in">
+          <p class="txt">Платежи за потребляемые коммунальные услуги — электроэнергия, вода и канализация, тепловая энергия — и эксплуатационные услуги: уборка, обслуживание вентиляции и кондиционирования, вывоз мусора, снега и так далее.</p>
+        </div>
+      </details>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Формирование личного бренда</h3>
+        <span class="src">слайд 9</span>
+      </div>
+      <ul class="list">
+        <li>Мы должны быть хорошо подготовленными профессионалами. Брать рекомендации у клиентов.</li>
+        <li>Составлять портфолио объектов и отзывов, постоянно его обновлять.</li>
+        <li>Развивать свои аккаунты в социальных сетях, участвовать в деловых мероприятиях в качестве эксперта.</li>
+        <li>Повышать свою экспертность и квалификацию.</li>
+        <li>Ориентироваться в специфике и знать всех основных игроков.</li>
+        <li>Учиться и читать бизнес-литературу.</li>
+        <li>Посещать обучающие и профильные мероприятия, увеличивая свой бизнес-круг общения.</li>
+        <li>Быть в курсе событий и тенденций рынка.</li>
+        <li>Делиться опытом и кейсами с клиентами.</li>
+        <li>С уважением относиться к конкурентам.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="mod" id="m2">
+    <header>
+      <div class="eyebrow">Раздел 2</div>
+      <h2>Рынок в цифрах</h2>
+      <p class="lede">Эти числа брокер называет по памяти. Они же — главный аргумент, когда собственник ставит цену выше рынка.</p>
+    </header>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Рынок арендатора и покупателя</h3>
+        <span class="src">слайд 19</span>
+      </div>
+      <p class="txt">Высокая конкуренция на рынке предложений: объектов много.</p>
+      <div class="stats">
+        <div class="stat"><div class="v">6–10</div><div class="k">помещений рассматривает арендатор или покупатель перед принятием решения</div></div>
+        <div class="stat"><div class="v">5–7 лет</div><div class="k">желаемый срок окупаемости — покупателю интересен финансовый поток, генерируемый объектом</div></div>
+        <div class="stat"><div class="v">до 30%</div><div class="k">дисконт: помещения без арендатора продаются по более низкой цене</div></div>
+        <div class="stat"><div class="v">до 20%</div><div class="k">дисконт при неудовлетворительном или плохом состоянии объекта — внешний вид, техническое состояние</div></div>
+      </div>
+      <ul class="list">
+        <li>У сетевых компаний есть чёткий список требований к помещениям.</li>
+        <li>Наличие долгосрочного договора аренды — показатель низкого риска, и данные объекты более привлекательны для инвестора.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Сроки экспозиции</h3>
+        <span class="src">слайд 19</span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead>
+            <tr><th>Цена объекта</th><th>Аренда</th><th>Продажа</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Ниже стоимости рынка</b></td><td class="num">до 1,5 месяцев</td><td class="num">до 2–4 месяцев</td></tr>
+            <tr><td><b>По рыночной цене</b></td><td class="num">до 2–4 месяцев</td><td class="num">до 6–12 месяцев</td></tr>
+            <tr><td><b>Выше стоимости рынка</b></td><td class="num">до 6–12 месяцев</td><td class="num">до 12+ месяцев</td></tr>
+            <tr><td>Крупный формат помещений</td><td class="num">мультипликатор 1,45</td><td class="num">мультипликатор 1,6</td></tr>
+            <tr><td>Объекты в плохом состоянии</td><td class="num">мультипликатор 1,45</td><td class="num">мультипликатор 1,6</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ed">Мультипликатор — это множитель к сроку. Крупный склад по рыночной цене уходит не за 2–4 месяца, а за 3–6: базовый срок умножается на 1,45. Именно поэтому обещать собственнику конкретную дату нельзя — можно назвать только диапазон и от чего он зависит.</div>
+    </div>
+  </section>
+
+  <section class="mod" id="m3">
+    <header>
+      <div class="eyebrow">Раздел 3</div>
+      <h2>Собственник: путь до договора</h2>
+      <p class="lede">Работа с собственником — представление интересов владельца. От звонка по объявлению до подписанного договора.</p>
+    </header>
+
+    <div class="blk">
+      <h3>Маршрут целиком</h3>
+      <div class="flow">
+        <div class="step">
+          <div class="i">1</div>
+          <div>
+            <div class="t">Первый звонок по объявлению</div>
+            <div class="d">Выйти на собственника и назначить встречу. Продавать по телефону нечего — продаётся только встреча.</div>
+            <span class="lim">5 минут</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="i">2</div>
+          <div>
+            <div class="t">Первая встреча на объекте</div>
+            <div class="d">Осмотр, фотографии, документы, анкета. Собственник рассказывает про объект, ты — про компанию.</div>
+            <span class="lim">30–40 минут</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="i">3</div>
+          <div>
+            <div class="t">Подготовка ко второй встрече</div>
+            <div class="d">Оценка, разбор заявок потенциальных интересантов, маркетинговая стратегия.</div>
+            <span class="lim">2 дня</span>
+          </div>
+        </div>
+        <div class="step">
+          <div class="i">4</div>
+          <div>
+            <div class="t">Вторая встреча</div>
+            <div class="d">Показать анализ, снять возражения, согласовать эксклюзивный договор.</div>
+          </div>
+        </div>
+      </div>
+      <div class="ed">Есть и короткий путь — принятие объекта в работу за одну встречу, он разобран в конце раздела. Короткий путь требует, чтобы ты уже умел делать экспресс-оценку на месте, поэтому новичку сначала осваивают длинный.</div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Первый звонок: как открыть разговор</h3>
+        <span class="src">слайд 12</span>
+      </div>
+      <p class="txt"><b>Главная цель:</b> выйти на собственника, назначить встречу. На звонок выделяется 5 минут.</p>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Добрый день. Я звоню по объявлению — <span class="slot">объект</span>, <span class="slot">адрес</span>, актуально ещё? Вам удобно сейчас разговаривать?</div>
+        <div class="line line--note">В случае отрицательного ответа уточняем, когда можно перезвонить</div>
+        <div class="line line--b"><span class="who">Брокер</span>Представляемся и узнаём, как зовут собственника.</div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Девять вопросов по помещению</h3>
+        <span class="src">слайд 12</span>
+      </div>
+      <p class="txt">Задаём по порядку. Отмечай галочками, пока говоришь, — так ничего не потеряется.</p>
+      <div class="check">
+        <label><input type="checkbox" id="c-q1"><span><b>Площадь</b> сдаваемого помещения <i>(если не известно)</i></span></label>
+        <label><input type="checkbox" id="c-q2"><span><b>Цена за квадратный метр</b> <i>(если не известно)</i></span></label>
+        <label><input type="checkbox" id="c-q3"><span><b>Как оплачиваются коммунальные платежи</b> — входят в стоимость аренды или оплачиваются отдельно</span></label>
+        <label><input type="checkbox" id="c-q4"><span><b>Отделка помещения</b> — чистовая, черновая, получистовая <i>(если не известно)</i></span></label>
+        <label><input type="checkbox" id="c-q5"><span><b>Наличие охранно-пожарной сигнализации</b>, кондиционирования, видеонаблюдения</span></label>
+        <label><input type="checkbox" id="c-q6"><span><b>Планировка</b> — свободная, кабинетная, смешанная <i>(если не известно)</i></span></label>
+        <label><input type="checkbox" id="c-q7"><span><b>Высота потолков</b></span></label>
+        <label><input type="checkbox" id="c-q8"><span><b>Электрическая мощность</b> — 5, 10, 15 и более кВт; сколько фаз: 2 фазы — 220 В, 3 фазы — 380 В</span></label>
+        <label><input type="checkbox" id="c-q9"><span><b>Давно ли сдаётся помещение</b> и есть ли туда потенциальные арендаторы</span></label>
+      </div>
+      <p class="txt">Девятый вопрос преподносить нужно в том формате, что вы хотите понимать, сколько у вас есть времени на согласование данного объекта. В таком случае вы будете понимать на 100%: есть ли у вас конкуренты в виде арендаторов, давно ли пустует помещение, насколько лоялен собственник.</p>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Главный вопрос — последним</h3>
+        <span class="src">слайд 12</span>
+      </div>
+      <p class="txt">Только после описанного выше задаём вопрос:</p>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Вы собственник помещения или его представитель?</div>
+      </div>
+      <div class="warn">Последовательность данных вопросов важна. Вероятность попасть на агентство, частного маклера, собственника с антипатией к агентству коммерческой недвижимости очень высока. И если раскрыть сразу все карты — что вы агент, — это может отрицательно сказаться на переговорах. В результате вы не сможете узнать ничего о помещении и добавить его в базу.</div>
+      <p class="txt">Даже если с собственником не удалось договориться или это агентство — можно рассчитывать на работу с арендатором либо обсудить повторно сотрудничество при наличии у вас пула арендаторов.</p>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Собственник на связи: вариант 1 — встреча на объекте</h3>
+        <span class="src">слайд 13</span>
+      </div>
+      <p class="txt">Говорите, что у вас есть ряд арендаторов, которым может подойти помещение в этом районе — из полученных ответов о помещении вы должны понимать, кому оно может примерно подходить. Но нужно сделать для них презентацию. Это хороший повод, чтобы договориться с собственником о времени просмотра помещения для его фотографирования.</p>
+      <p class="txt">Обязательно скажите, что для согласования объекта необходима планировка помещения — для прорисовки посадочных мест — и свидетельство на нежилую недвижимость.</p>
+      <h4>Пример диалога</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Я специалист по направлению <span class="slot">офисные помещения / склады / т. д.</span>. К нам постоянно поступают запросы, подходящие под формат вашего помещения. Предлагаю Вам встретиться для того, чтобы я смог сделать несколько фотографий и осмотреть помещение лично, а в дальнейшем предложить Ваше помещение потенциальным арендаторам!</div>
+      </div>
+      <p class="txt">Могут возникнуть возражения — их следует отрабатывать согласно рекомендациям, приведённым ниже, а также не забывать о цели: <b>встреча!</b></p>
+      <h4>Так вы убиваете сразу семь зайцев</h4>
+      <ul class="list list--tick">
+        <li>Познакомитесь с собственником лично</li>
+        <li>Сфотографируете помещение</li>
+        <li>Получите документы для будущего агентского договора и договора аренды</li>
+        <li>Привлечёте собственника — получите согласие на заключение с компанией агентского договора</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Вариант 2 — привлечение по телефону</h3>
+        <span class="src">слайды 13–14</span>
+      </div>
+      <p class="txt">Этот вариант используется в случае, если получили отказ о встрече на помещении из-за любых причин.</p>
+      <p class="txt">Для начала нужно понять, работал ли раньше собственник с другими агентствами и с кем работает сейчас. Это поможет вам понять, насколько он знаком с принципами работы агентств недвижимости, с кем он работал или работает в настоящее время, кто ещё занимается данным объектом — в общем, кто у вас конкурент.</p>
+
+      <h4>Если собственник раньше с агентствами не работал</h4>
+      <p class="txt">Он сдаёт помещение сам, и нужно понимать, что он хочет сэкономить на агенте и получить максимальную выгоду. Ваша задача — убедить его в том, что с вами он сдаст своё помещение в разы быстрее, на выгодных условиях и получит надёжного и долгосрочного арендатора. Перечисляем бонусы, которые вы можете ему предложить.</p>
+      <p class="txt">Нужно дать ему понять, что у вас есть огромная база, что вы работаете с местными, региональными и федеральными компаниями.</p>
+      <div class="stats">
+        <div class="stat"><div class="v">10–20%</div><div class="k">звонков от потенциальных арендаторов — вот всё, что ловит баннер на помещении или реклама на «Авито». Результат может быть и будет, но не так быстро и не самый желанный</div></div>
+      </div>
+
+      <h4>Если собственник с агентствами уже работал</h4>
+      <p class="txt">Значит, принцип работы ему понятен. Осталось узнать, на каких условиях он работал и с кем. 50% от месячной арендной платы — это тот минимум, который стоит для агентств недвижимости в г. Барнаул. Естественно, он нас не устраивает. Нужно в очередной раз убедить собственника, что наша работа стоит 100%, и почему. Аргументами могут быть следующие факторы:</p>
+      <ul class="list">
+        <li><b>а)</b> скорость сдачи объекта и отсутствие потерь при простое помещения — если у вас есть заявка на этот район или арендатор сам указал на этот дом или помещение;</li>
+        <li><b>б)</b> выгодные условия по аренде: обеспечительный платёж, ремонт за счёт арендатора, долгосрочный договор и др.;</li>
+        <li><b>в)</b> гибкий подход, гарантии, замена в случае съезда и т. д.;</li>
+        <li><b>г)</b> наличие арендаторов, которые уже хотят посмотреть помещение или хотя бы потенциально заинтересованные.</li>
+      </ul>
+
+      <div class="warn">Никогда не нужно врать — это может помешать процессу переговоров и поставить под угрозу дальнейшую работу с этим объектом и собственником. Никогда не называйте сроков, цен, арендатора и всё то, что от вас не зависит. Это может стать основанием для недовольства и разрывом ваших партнёрских взаимоотношений.</div>
+
+      <h4>Если договориться удалось</h4>
+      <ul class="list list--tick">
+        <li>Получить всю информацию о собственнике: физическое лицо или юридическое, все реквизиты и документы на объект — это будет необходимо для договора.</li>
+        <li>Согласовать баннер нашего агентства на помещении. В процессе показов можно просить даже копию ключей, чтобы не отрывать хозяина от работы и его дел.</li>
+        <li>А лучше попросить его убрать всю рекламу с фасада и из интернета — ведь вы же профессионал и найдёте ему лучший вариант.</li>
+        <li>Запросить адрес электронной почты, выслать договор на ознакомление и узнать дату встречи для подписания и начала работы.</li>
+      </ul>
+      <p class="txt">После всего вышесказанного договариваемся о дате просмотра помещения и личного знакомства.</p>
+    </div>
+
+    <div class="blk" id="obj-phone">
+      <div class="hd">
+        <h3>Возражения по телефону</h3>
+        <span class="src">слайды 15–16</span>
+      </div>
+      <p class="txt">Шесть возражений, которые звучат в первом разговоре. Ответ дословный — учи формулировку, а не пересказ.</p>
+
+      <div class="obj">
+        <div class="obj__q">Какая у вас комиссия? Сколько стоят ваши услуги?»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Стоимость услуг определяется ситуацией и условиями. Например, всё зависит от того, сколько усилий нам придётся приложить, чтобы сдать помещение, сколько будет стоить реклама и т. д. В любом случае, нам нужно сделать предварительную оценку помещения и проработать маркетинговую стратегию. Мы делаем её бесплатно.</div>
+            <div class="say">Предлагаю встретиться и предварительно оценить ваш объект. После оценки я смогу вам точно сказать по оплате и спрогнозировать сроки сдачи Вашего объекта.</div>
+          </div>
+          <div>
+            <span class="tag tag--why">Что за этим стоит</span>
+            <div class="why">Цифру по телефону называть нечем — оценки ещё нет. Поэтому ответ не про деньги, а про то, что сначала работа, потом цена.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Я работаю с другими»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Я очень рад, что вы так обстоятельно подходите к решению вопроса продажи или сдачи в аренду своей собственности. Вы сейчас работаете с агентством недвижимости или частным лицом? …Какие у них условия? Вы подписали эксклюзивный договор?</div>
+            <div class="say">Если не эксклюзив: тогда Вам никто не запрещает сразу работать с несколькими компаниями, и Вы можете сравнить качество предоставляемых услуг. <i>Двигаем клиента к встрече.</i></div>
+          </div>
+          <div>
+            <span class="tag tag--no">Не делаем</span>
+            <div class="why">Если у собственника подписан эксклюзив — заканчиваем разговор.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Я подумаю»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Какой вопрос вас больше всего заставляет задуматься? Сроки сдачи объекта при нашем содействии, стоимость наших услуг? Не раскрыта выгода? Предлагаю встретиться сегодня или завтра в удобное для вас время и вместе обсудить?</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Я не работаю с агентами»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим по телефону</span>
+            <div class="say">Я не предлагаю со мной работать, я предлагаю показать мне своё помещение, для того чтобы ускорить процесс сдачи объекта. Бывают случаи, когда арендаторы заключают с нами договор на поиск объекта, и в этом случае платят они.</div>
+          </div>
+          <div>
+            <span class="tag tag--say">Говорим на встрече</span>
+            <div class="say">Я понимаю ваши опасения, вопрос доверия — это важно. При этом, работая самостоятельно, вы можете что-нибудь упустить или попасть в невыгодную для вас ситуацию — финансовую или юридическую. То, что для вас проект, для нас уже операция.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Я планирую сдавать объект самостоятельно»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Да, вы всегда можете сдать помещение самостоятельно. У нас простое правило: нет сделки — нет комиссии. Наши услуги вы оплачиваете только после фактической сделки с арендатором. К тому же с нами вы существенно сократите срок сдачи и уменьшите объём недополученной прибыли.</div>
+            <div class="say">Рассматривайте меня как ресурс. Мы с такими задачами сталкиваемся каждый день, для меня это уже давно стало процедурой, а не проектом.</div>
+            <div class="say">Как специалист в этом направлении скажу, что активность просмотра объявлений проходит в первые две недели. Дальше, по опыту рынка, помещение начинает терять в стоимости, и существенно увеличивается срок экспозиции — за это время вы теряете свои деньги.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Не хочу платить лишние деньги»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">С нашей помощью вы сдадите или продадите объект выгоднее и быстрее. К нам идёт постоянный поток заявок, а арендаторы и покупатели хотят видеть сразу список объектов и не искать каждый по отдельности. К тому же мы поможем составить правильный, безопасный договор. В сфере недвижимости риски могут быть очень критичными.</div>
+            <div class="say">В разрезе одной ставки кажется, стоимость наших услуг высока, а если мы посмотрим на выгоду в долгосроке, то она ощутима. Но все детали по телефону не раскроешь — давайте встретимся, и я всё подробно Вам расскажу.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Первая встреча: как её открыть</h3>
+        <span class="src">слайд 17</span>
+      </div>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Добрый день. Я из «Сети офисов недвижимости Миэль», отдел коммерческой недвижимости.</div>
+        <div class="line line--b"><span class="who">Брокер</span>Предлагаю провести встречу следующим образом. Сначала посмотрим помещение, я сделаю несколько фотографий для нашей внутренней оценки — выкладывать их никуда не будем. Я вам в процессе расскажу, чем мы занимаемся, потом посмотрим документы и заполним вместе анкету. Хорошо?</div>
+        <div class="line line--b"><span class="who">Брокер</span>А после я отвечу на все вопросы и расскажу о том, как можно в два раза сократить время экспозиции объекта и увеличить стоимость. Думаю, что у нас уйдёт на всё не более 30–40 минут.</div>
+      </div>
+      <div class="ed">Обрати внимание на конструкцию: ты не спрашиваешь разрешения на встречу, ты предлагаешь её регламент и закрываешь коротким «хорошо?». Собственник соглашается не с покупкой услуги, а с порядком ближайшего получаса.</div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Анкета: четыре блока вопросов</h3>
+        <span class="src">слайды 17–18</span>
+      </div>
+      <p class="txt">Ответы требуется подробно записать. Заполняем анкету.</p>
+
+      <h4>1. Об объекте глазами собственника</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Как вы сами видите преимущества своего помещения? Как считаете, какие могут быть недостатки, которые помешают сдать помещение?</div>
+        <div class="line line--b"><span class="who">Брокер</span>Коммуникации помещения в каком состоянии?</div>
+        <div class="line line--note">Спрашиваем, если видим явные изъяны</div>
+      </div>
+
+      <h4>2. История сдачи объекта</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Сколько времени объект находится в экспозиции? Кем были предыдущие арендаторы? По какой ставке снимали? Почему съехали?</div>
+      </div>
+
+      <h4>3. Мотивация</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>На основании чего принято решение о цене? Делали ли оценку недвижимости? Как быстро хотите сдать? По какой ставке? Как её определяли?</div>
+      </div>
+
+      <h4>4. Опыт</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>С кем из брокеров работали? С кем работаете и какой результат? Кто из арендаторов интересовался? Время экспозиции объекта? Были ли показы? Были ли оферты?</div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Как закрыть первую встречу</h3>
+        <span class="src">слайд 18</span>
+      </div>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Давайте перепроверим данные и подпишем анкету.</div>
+        <div class="line line--b"><span class="who">Брокер</span>Мне понадобится 2 дня на оценку, проработку потенциальных арендаторов и составление маркетинговой стратегии, для того чтобы ускорить процесс сдачи. Это бесплатно и ни к чему вас не обязывает. Я предлагаю встретиться послезавтра во второй половине дня, чтобы обсудить все мои умозаключения. Это будет <span class="slot">число</span>? Давайте ориентироваться на 15:00.</div>
+        <div class="line line--b"><span class="who">Брокер</span>Я Вам оставлю нашу презентацию и материалы о компании. Если будут вопросы, обязательно свяжитесь со мной. Всего доброго, до встречи.</div>
+      </div>
+    </div>
+
+    <div class="blk" id="obj-meet">
+      <div class="hd">
+        <h3>Возражения на встрече</h3>
+        <span class="src">слайды 20–21</span>
+      </div>
+      <p class="txt">Здесь речь уже не про встречу, а про деньги и договор. Восемь формулировок.</p>
+
+      <div class="obj">
+        <div class="obj__q">Все работают на 50%»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Правильно я понимаю, что вас устраивают наши условия, осталось обсудить вопрос цены, верно? Как правило, компании, которые работают на 50%, используют ограниченный набор инструментов. В конечном счёте это приводит к простою объекта и потере прибыли клиентом, а также репутационным рискам для компании. Для нас всё это синоним некачественной услуги.</div>
+            <div class="say">Кто знает, на чём экономят другие АН? Одна ставка аренды — это минимальный стандарт на осуществление работы на рынке коммерческой недвижимости. На других условиях оказать качественную услугу собственнику практически невозможно. Сокращение бюджета на продвижение и использование не всех эффективных инструментов, как правило, критически снижает сроки сдачи или продажи, качество работы и делает её бессмысленной.</div>
+          </div>
+          <div>
+            <span class="tag tag--why">Что за этим стоит</span>
+            <div class="why">Первая фраза важнее второй: она отделяет вопрос цены от всего остального и получает от собственника подтверждение, что по остальному согласие уже есть.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Дорого (100%)»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Месячная арендная ставка — это стандарт работы на рынке коммерческой недвижимости.</div>
+            <div class="say">Одна ставка аренды — это минимальный стандарт на осуществление работы на рынке коммерческой недвижимости. К сожалению, на других условиях оказать качественную услугу собственнику не представляется возможным. Сокращение бюджета на продвижение и использование не всех эффективных инструментов, как правило, критически снижает качество работы и делает её бессмысленной.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Мне не нужен ваш баннер, хочу пока посдавать сам»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Я как профессиональный брокер рекомендую размещать все маркетинговые материалы, разработанные в нашей компании, — это позволит сэкономить время и значительно снизить сроки экспозиции объекта. И оградит Вас от бессмысленных звонков агентов и узнаваек.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Мне надо подумать»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Если вам нужно посоветоваться с партнёрами, мы можем организовать совместную встречу в среду или четверг.</div>
+            <div class="say">Вы всегда можете сдать помещение самостоятельно. Наши услуги вы оплачиваете только после фактической сделки с арендатором. У нас простое правило: нет сделки — нет комиссии. К тому же с нами вы существенно сократите срок сдачи и уменьшите объём недополученной прибыли.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Не готов работать по договору, договор связывает мне руки»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Мы работаем в соответствии с законом и не сможем выставлять ваш объект на маркетинг без договора.</div>
+            <div class="say">Мы сотрудничаем с крупными сетевыми компаниями, а объект без договора я не могу им предложить — они не будут его даже рассматривать.</div>
+            <div class="say">Лучший способ не нарушать данного слова — это зафиксировать его на бумаге и скрепить печатью. Договор без силы — бессилен. Договариваться всегда лучше на берегу.</div>
+            <div class="say"><span class="slot">Имя собственника</span>, в рамках нашего договора мы закрепляем за вами тех клиентов, с которыми вы уже вели переговоры и у которых был интерес к вашему объекту. Мы прописываем их в договоре и на комиссию по этим клиентам не претендуем. А клиенты, которые пришли к вам после запуска нашей маркетинговой кампании, уже фиксируются за нами.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Арендатор через месяц съедет — потом опять платить?»</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say">Такое действительно встречается на рынке, хотя и не часто. Здесь есть два момента:</div>
+          </div>
+          <ol class="rules">
+            <li>Если у вас есть опасения в его надёжности, то мы просто подбираем вам другого арендатора. Собственнику мы показываем все предложения, которые поступают в результате нашей работы. Конечное решение о подписании договора аренды с арендатором, найденным нами, принимаете вы.</li>
+            <li>У нас есть возможность максимально снизить эти риски, предложив арендатору оплатить первый и последний месяц аренды. Мы готовы в переговорах с потенциальными арендаторами озвучивать это требование.</li>
+            <li>Если у нас будет с Вами эксклюзивный договор, мы даём Вам гарантии на 3 месяца, что клиент не съедет, а в случае съезда — мы находим другого бесплатно.</li>
+          </ol>
+          <div class="ed">В книге сказано «два момента», а перечислено три. Это опечатка оригинала, и мы её не правим: произносить вслух надёжнее без счёта — «здесь есть несколько моментов».</div>
+        </div>
+      </div>
+
+      <div class="obj">
+        <div class="obj__q">Остались вопросы?» — переход между возражениями</div>
+        <div class="obj__body">
+          <div>
+            <span class="tag tag--say">Говорим</span>
+            <div class="say"><span class="slot">Имя собственника</span>, может, остались какие-то моменты, про которые мне нужно рассказать подробнее?</div>
+          </div>
+          <div>
+            <span class="tag tag--why">Зачем</span>
+            <div class="why">Уточняем причины возражения и переводим на другое возражение.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Подготовка ко второй встрече</h3>
+        <span class="src">слайд 22</span>
+      </div>
+      <p class="txt">К этому моменту у тебя должно быть понимание ориентировочной стоимости, сроков реализации объекта и предварительно проанализированные заявки потенциальных интересантов. Исходя из этого ведётся диалог с собственником, корректируются его ожидания и предлагается формат работы: баннер, стартовая цена, тип договора.</p>
+      <h4>Цели встречи</h4>
+      <div class="check">
+        <label><input type="checkbox" id="c-p1"><span>Представить оценку</span></label>
+        <label><input type="checkbox" id="c-p2"><span>Показать в базе заявок потенциальных интересантов</span></label>
+        <label><input type="checkbox" id="c-p3"><span>Сделать коммерческое предложение</span></label>
+        <label><input type="checkbox" id="c-p4"><span>Снять возражения</span></label>
+        <label><input type="checkbox" id="c-p5"><span>Проговорить особенности договора с нами</span></label>
+        <label><input type="checkbox" id="c-p6"><span>Согласовать договор</span></label>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Вторая встреча: шесть шагов</h3>
+        <span class="src">слайды 23–24</span>
+      </div>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Как договаривались ранее, я подготовил анализ стоимости вашего объекта. Посмотрел в базе, есть ли сейчас потенциальные арендаторы или покупатели, и проработал маркетинговую стратегию для ускорения сдачи или продажи объекта.</div>
+      </div>
+
+      <ol class="rules">
+        <li><b>Приводим данные анализа.</b> «Мы изучили данные о ценах на офисные, торговые, складские, промышленные помещения, аналогичные вашему по отмеченным критериям, за последние три месяца — включая дату составления мониторинга, — содержащихся в специализированных базах данных и средствах массовой информации».</li>
+        <li><b>Проговариваем количество потенциальных интересантов.</b> «Мы предварительно посмотрели количество поступивших заявок за пару месяцев, подходящих под ваш формат помещений, их около <span class="slot">…</span>. После того как мы с вами договоримся об условиях договора, мне потребуется упаковать ваш объект и начать прозванивать и отправлять им предложения».</li>
+        <li><b>Представляем маркетинговую стратегию.</b> «Для того чтобы максимально быстро ознакомить весь рынок с нашим предложением — помещением, — я проработал маркетинговую стратегию». Показываем клиенту.</li>
+        <li><b>Проговариваем особенности договора с нами.</b> «Я могу рекомендовать следующие варианты дальнейшей работы» — приводим варианты. «Клиентам, которые предоставляют нам максимальные возможности для ведения рекламной кампании и переговоров, мы в компании предлагаем эксклюзивное обслуживание».</li>
+        <li><b>Разбираем особенности эксклюзивного договора</b> — список ниже.</li>
+        <li><b>Закрывающая фраза</b> — ниже.</li>
+      </ol>
+
+      <h4>Особенности эксклюзивного договора — что проговорить вслух</h4>
+      <ul class="list">
+        <li>Целью договора со стороны агента является заключение договора аренды или купли-продажи объекта между вами и нашим клиентом.</li>
+        <li>Стоимость объекта устанавливается в размере <span class="slot">$$$</span> рублей.</li>
+        <li>Хочу обратить ваше внимание, что стоимость всегда можно изменить.</li>
+        <li>Все показы вашего объекта арендаторам и покупателям мы фиксируем соответствующими актами, а от каждой заинтересованной стороны мы берём оферту в письменном виде.</li>
+        <li>Мы размещаем на объекте рекламный баннер.</li>
+        <li>Мы сами заключаем субагентские договоры с другими лицами.</li>
+        <li>Агентское вознаграждение составляет <span class="slot">__</span>% от стоимости объекта.</li>
+        <li>Вы выплачиваете агентское вознаграждение только после регистрации договора купли-продажи. Ключевое правило: нет сделки — нет продажи.<sup>*</sup></li>
+        <li>Договор заключается сроком на <span class="slot">__</span> месяцев.</li>
+        <li>Все арендаторы и покупатели, пришедшие к вам во время действия договора, признаются клиентами, приведёнными нами, и компания претендует на комиссию.</li>
+      </ul>
+      <p class="txt" style="font-size:13.5px;color:var(--muted)"><sup>*</sup> Так в оригинале книги. Везде в остальном тексте это правило звучит как «нет сделки — нет комиссии», и вслух правильнее говорить именно так.</p>
+
+      <h4>Что мы отдаём собственнику взамен</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Мы готовы закрепить за вами текущих клиентов, с которыми вы ведёте переговоры, и все сделки, которые проводятся с ними на время действия вашего договора, вы курируете самостоятельно — мы в них не участвуем и не берём комиссии. Но если с вами связывается новый клиент, то вы информируете нас об этом и перенаправляете их к нам. Если Вам понадобится помощь с текущим клиентом, мы готовы Вам оказать эту услугу.</div>
+        <div class="line line--b"><span class="who">Брокер</span>Что касается нашего договора, то возможности, которые я озвучил, мы сможем реализовать, только если сконцентрируемся на результате. Подберём добросовестного арендатора или покупателя и определим максимальную цену.</div>
+      </div>
+
+      <h4>Закрывающая фраза</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Я предлагаю заключить эксклюзивный договор на работу с вашим помещением, чтобы ни вы, ни мы не тратили своё время.</div>
+        <div class="line line--b"><span class="who">Брокер</span>Я подготовлю договор к <span class="slot">назначаем время</span> и пришлю вам на согласование. Для подготовки договора понадобятся копии правоустанавливающих документов и реквизиты юридического лица.</div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Короткий путь: принятие объекта в работу за одну встречу</h3>
+        <span class="src">слайды 25–27</span>
+      </div>
+      <h4>Цели встречи</h4>
+      <ul class="list list--tick">
+        <li>Установить контакт с собственником</li>
+        <li>Выявить мотивацию</li>
+        <li>Уточнить ожидания</li>
+        <li>Подготовить данные для оценки</li>
+        <li>Зарекомендовать себя как эксперта в области недвижимости и принести пользу, дав информацию о ситуации на рынке и особенностях эффективной сдачи недвижимости</li>
+      </ul>
+      <p class="txt">Желательно сделать экспресс-оценку по объекту. <b>Итог: принятие объекта в работу.</b></p>
+
+      <h4>Открытие</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Добрый день. Я из «Сети офисов недвижимости Миэль», отдел коммерческой недвижимости.</div>
+        <div class="line line--b"><span class="who">Брокер</span>Предлагаю провести встречу следующим образом. Сначала посмотрим помещение, я сделаю несколько фотографий для нашей внутренней оценки — выкладывать их никуда не будем. Я вам в процессе расскажу, чем мы занимаемся, потом посмотрим документы и заполним вместе анкету, хорошо?</div>
+        <div class="line line--b"><span class="who">Брокер</span>А после я отвечу на все вопросы, и мы обсудим условия договора и дальнейшего сотрудничества. Думаю, что у нас уйдёт на всё не более 30–40 минут.</div>
+      </div>
+
+      <h4>Вводим в курс ситуации на рынке коммерческой недвижимости</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Мы федеральная компания и представлены более чем в <span class="slot">__</span> регионах РФ. В нашем регионе являемся одним из лидеров на рынке консалтинга в коммерческой недвижимости. Мы помогаем быстро и дорого сдавать и продавать коммерческую недвижимость. Сокращаем простой объекта на 50–65% за счёт эффективного маркетинга объектов, базы клиентов и арендаторов. Сейчас у нас самое большое количество ежемесячных сделок на рынке.</div>
+      </div>
+
+      <h4>Дальше по порядку</h4>
+      <ul class="list">
+        <li>Проводим осмотр помещения.</li>
+        <li>Изучаем документы по помещению. Если они есть в наличии у собственника — проверить, какие ещё требуются документы, и сказать об этом собственнику. Осуществляем предварительную оценку помещения.</li>
+        <li>Задаём те же четыре блока вопросов, что и на первой встрече: объект глазами собственника, история сдачи, мотивация, опыт работы с брокерами.</li>
+        <li>Заполняем анкету.</li>
+        <li>Приводим варианты.</li>
+      </ul>
+
+      <h4>Предложение и закрытие</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>По предварительной оценке и исходя из рыночной ситуации по отмеченным критериям за последние три месяца, по аналогичным вашему помещениям цены в среднем составляют <span class="slot">***</span> на офисные, торговые, складские, промышленные — именно поэтому я могу рекомендовать следующие варианты дальнейшей работы.</div>
+        <div class="line line--note">Приводим данные анализа</div>
+        <div class="line line--b"><span class="who">Брокер</span>Я предлагаю заключить договор на представление Ваших интересов сроком на <span class="slot">__ (от 6 месяцев)</span>, со стартовой стоимостью объекта в <span class="slot">$$$</span>. В рамках нашего договора мы предоставляем вам все вышеперечисленные услуги. Агентское вознаграждение составит стоимость месячной ставки аренды.</div>
+        <div class="line line--b"><span class="who">Брокер</span>Отлично, я подготовлю проект договора на подпись и направлю вам на электронную почту. И мы встретимся с вами в офисе завтра или <span class="slot">___</span> для подписания договора?</div>
+        <div class="line line--b"><span class="who">Брокер</span>Направьте мне на почту дополнительно <span class="slot">___</span> документы на помещение, чтобы более качественно его позиционировать в маркетинге, договорились?</div>
+        <div class="line line--note">Последняя фраза — если на встречу собственник принёс не все документы</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m4">
+    <header>
+      <div class="eyebrow">Раздел 4</div>
+      <h2>Объект в работе и деньги</h2>
+      <p class="lede">Договор подписан — начинается то, за что платят. Цена, оферта, документы, комиссия и разбор ситуации, когда собственник хочет уйти.</p>
+    </header>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Корректировка условий</h3>
+        <span class="src">слайд 28</span>
+      </div>
+      <p class="txt"><b>Главная цель:</b> скорректировать цену по объекту недвижимости до рыночной.</p>
+      <p class="txt"><b>Цели:</b> дать собственнику обратную связь по маркетингу и всю информацию, необходимую для принятия решения; рассказать о рыночной ситуации; свериться с целями собственника о желаемых сроках сдачи; предложить мягкие варианты корректировки условий.</p>
+      <div class="ed">Исходная позиция книги: <b>любое помещение ликвидно, главным является вопрос цены.</b> Часто собственник не готов давать реально рыночную цену и условия по объекту — и книга прямо называет это нормальной ситуацией, а не проблемой. Это важно для настроя: ты не воюешь с собственником, а ведёшь его данными.</div>
+
+      <h4>Принципы работы</h4>
+      <ul class="list">
+        <li>Давать собственнику обратную связь.</li>
+        <li>Рекомендации по работе с объектом.</li>
+        <li>Оставлять решение за ним, но предупреждать, к чему приводит неверное ценовое позиционирование объекта на рынке.</li>
+        <li>Договориться о следующем шаге и возможности корректировки стоимости объекта, условий, размещения баннера.</li>
+        <li>При формировании цены указать собственнику на то, что если он хочет максимальный охват арендаторов, то надо учитывать специфику бизнеса потенциальных арендаторов на объект: в разных бизнесах разная рентабельность.</li>
+      </ul>
+
+      <h4>Алгоритм корректировки цены</h4>
+      <ol class="rules">
+        <li>После предоставления оценки, в случае взятия в работу объекта по завышенной цене, <b>предупредить собственника заранее</b>: данные условия увеличивают срок экспозиции объекта и, возможно, мы потеряем часть клиентов, которые сейчас находятся в стадии выбора помещения под свой бизнес. Отметить, что будешь держать в курсе обратной связи от рынка на предложение и будешь вынужден рекомендовать скорректировать условия, если отклик будет недостаточным.</li>
+        <li>После запуска маркетингового плана <b>через две недели</b> дать информацию о количестве обращений и обратной связи от рынка. Уведомить собственника, кому из сетевых компаний был предложен объект, дать обратную связь по каждому предложению.</li>
+        <li>Корректировка цены предлагается собственнику <b>не ранее первых двух недель</b> после выставления объекта в маркетинг. Далее отчёт, обратная связь собственнику и рекомендации по корректировке даются <b>1 раз в две недели</b>.</li>
+        <li>Работа с объектом в маркетинге ведётся до завершения сделки — подписания договора.</li>
+        <li>К мягким вариантам условий относится: скидка на 1–3 месяца аренды — льготный период, арендные каникулы и прочее.</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Вручение оферты</h3>
+        <span class="src">слайд 29</span>
+      </div>
+      <div class="script">
+        <div class="line line--c"><span class="who">Собственник</span>Добрый день!</div>
+        <div class="line line--b"><span class="who">Брокер</span>Добрый день, <span class="slot">Имя Собственника</span>! <span class="slot">Имя клиента</span>, смотревший ваш объект <span class="slot">дата</span>, заинтересован в аренде или покупке. Он предлагает совершить сделку на следующих условиях.</div>
+        <div class="line line--note">Передаём предложение: цена · порядок оплаты · другие условия</div>
+        <div class="line line--b"><span class="who">Брокер</span>Мы оформили предложение в письменном виде, прошу вас ознакомиться.</div>
+        <div class="line line--b"><span class="who">Брокер</span>Это на <span class="slot">___</span> меньше или больше, чем вы запрашиваете, но согласно Договору я обязан информировать вас обо всех предложениях клиентов.</div>
+        <div class="line line--b"><span class="who">Брокер</span>Вам не нужно отвечать ему прямо сейчас, срок действия предложения <span class="slot">___</span> дней. Предложение я оставляю вам. У вас есть время подумать и принять его либо отказаться. Вы также можете сделать <span class="slot">Имя Покупателя</span> встречное предложение, пойдя на уступки, к которым вы готовы.</div>
+      </div>
+
+      <h4>В зависимости от ситуации даётся одна из рекомендаций</h4>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Обращаю Ваше внимание, что ваш объект выставлен уже <span class="slot">___</span> времени, при этом было <span class="slot">___</span> просмотров и по стоимости были сделаны <span class="slot">___</span> предложения. Поэтому я вам рекомендую…</div>
+      </div>
+      <ol class="rules">
+        <li><b>Сделать встречное предложение</b> и рассмотреть возможность по предоставлению арендатору других условий — например, арендные каникулы.</li>
+        <li><b>Скорректировать стоимость</b> до <span class="slot">___</span> значения. Например: «За это время вы уже потеряли <span class="slot">___</span> рублей. Даже если бы мы за это время привели арендатора по <span class="slot">___</span> стоимости, вы бы уже <span class="slot">___</span> заработали».</li>
+        <li><b>Разместить баннер на объекте</b> — это позволит привлечь ещё больше потенциальных покупателей.</li>
+        <li><b>Оформить с нами эксклюзивный договор</b> — и уже мы будем полностью заниматься продвижением вашего объекта, с вами не будут торговаться и вас беспокоить. Все показы будем осуществлять мы.</li>
+      </ol>
+      <div class="script">
+        <div class="line line--b"><span class="who">Брокер</span>Согласитесь, это будет правильно в данной ситуации?</div>
+      </div>
+      <div class="ed">Заметь конструкцию: рекомендация даётся не «потому что я так думаю», а после трёх цифр — сколько времени, сколько просмотров, сколько предложений. Без этих цифр любая просьба снизить цену выглядит как торг брокера за свою комиссию.</div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Сдача-приёмка работ</h3>
+        <span class="src">слайд 30</span>
+      </div>
+      <p class="txt">Работы по поиску арендатора считаются выполненными, если мы произвели поиск потенциальных арендаторов и один из арендаторов согласился и подписал договор аренды с собственником помещения — клиентом.</p>
+      <div class="stats">
+        <div class="stat"><div class="v">1 день</div><div class="k">на подписание акта сдачи-приёмки клиентом с момента получения</div></div>
+        <div class="stat"><div class="v">3–5 дней</div><div class="k">с момента подписания договора аренды клиент перечисляет вознаграждение на наш счёт</div></div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Основные правила работы с собственниками</h3>
+        <span class="src">слайд 30</span>
+      </div>
+      <ol class="rules">
+        <li>Пока не внесён задаток, объект <b>не резервируется и не снимается с маркетинга!</b></li>
+        <li>Все предложения собственнику передаются <b>только в письменной форме</b>, в формате оферты.</li>
+        <li>Без полученной оферты со стороны арендатора-покупателя <b>мы не выходим на переговоры</b> арендатор — собственник.</li>
+        <li>Мы передаём собственнику <b>все оферты</b>, вне зависимости от условий, которые предложил арендатор-покупатель.</li>
+        <li>Мы <b>не торгуемся</b> на размер нашего агентского вознаграждения и не делаем скидок.</li>
+        <li>Все клиенты должны фиксироваться в акте показа и подписываться у собственника — <b>даже те, которым сделано предложение по электронной почте.</b></li>
+      </ol>
+      <div class="warn">Если клиент отказывается подписать акт осмотра — с таким клиентом мы не работаем дальше. У собственника мы акт обязательно подписываем, уведомив о ситуации.</div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Расторжение договора</h3>
+        <span class="src">слайд 31</span>
+      </div>
+      <p class="txt">Иногда собственник недоволен результатом работы брокера: объект до сих пор не сдан, мало показов, обратной связи от брокера нет. Под каждый конкретный случай есть рекомендации по общению с клиентом.</p>
+      <div class="warn">Первое, что надо сделать, — выяснить причину расторжения договора. <b>Ни в коем случае не вести общение по этому вопросу дистанционно, то есть по телефону.</b> Переговоры ведутся только лично, на встречах.</div>
+
+      <h4>Что готовим к встрече</h4>
+      <ul class="list">
+        <li>Детальный отчёт о проделанной работе с объектом: площадки, где выставлен объект; количество запросов по нему; количество предложений, отправленных клиентам компании и сетевикам, — включая другую информацию, необходимую для переговоров о сотрудничестве.</li>
+        <li>Первичную оценку объекта. Если была разница в арендной ставке, предложенной собственнику, и той, по которой выставлен объект, — в переговорах необходимо сделать на этом акцент.</li>
+        <li>Обратную связь по предложениям, которые подготовлены на запросы клиентов, обратившихся к нам по похожим форматам помещений.</li>
+      </ul>
+      <p class="txt">При отсутствии баннера на объекте необходимо упомянуть о рекомендациях по его установке при каждом контакте и отчёте собственнику. При общении делайте акцент на средних сроках экспозиции объектов подобного формата, указывая на то, что успех проекта во многом зависит от системной долгосрочной работы с объектом, которой мы занимаемся.</p>
+
+      <h4>Отдельная причина: арендатор ушёл напрямую</h4>
+      <p class="txt">Одна из причин расторжения договора — это арендатор, пришедший по вашему маркетингу напрямую к собственнику, или один из тех, кому было отправлено коммерческое предложение по электронной почте. Важно, чтобы все клиенты были в акте представления, подписанном со стороны собственника, — даже те, кому информация была выслана по электронной почте.</p>
+
+      <div class="stats">
+        <div class="stat"><div class="v">60%</div><div class="k">случаев: истинная причина расторжения — некачественная работа с собственником и задержка обратной связи по ходу реализации объекта</div></div>
+        <div class="stat"><div class="v">до 9 месяцев</div><div class="k">срок, на который арендаторы из акта представления закрепляются за нами даже после расторжения — при сделке комиссию необходимо оплатить</div></div>
+      </div>
+
+      <p class="txt">Отсутствие результата по текущему проекту — это тоже результат. Обратная связь с клиентом — залог долгосрочных рабочих отношений с собственником.</p>
+      <p class="txt">Мы готовы признать и скорректировать форму взаимодействия и предложить собственнику плотный формат работы по его объекту. <b>Но отсутствие арендаторов не может быть причиной расторжения договора — мы не верим, что это показатель неэффективности работы.</b></p>
+      <p class="txt">Даже в случае расторжения договора мы указываем, что арендаторы в нашем акте представления услуг по договору закрепляются за нами на срок до 9 месяцев, и в случае сделки комиссию компании необходимо будет оплатить. Это стандарт работы на рынке коммерческой недвижимости.</p>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Пост-продажные коммуникации</h3>
+        <span class="src">слайд 32</span>
+      </div>
+      <p class="txt"><b>Главная цель:</b> выстраивание долгосрочных отношений с собственником и арендатором-покупателем.</p>
+      <p class="txt"><b>Цели:</b> получить рекомендации от собственника и арендатора-покупателя; уточнить, возможно, кто-то из знакомых клиента нуждается в подобной услуге, — предложить помощь.</p>
+      <h4>После подписания договора</h4>
+      <ol class="rules">
+        <li>Поздравить всех с успешной сделкой.</li>
+        <li>Попросить дать отзыв на работу консультанта у собственника и арендатора.</li>
+        <li>Отправить запрос на отзыв через личный кабинет консультанта.</li>
+        <li>Позвонить <b>через неделю и через месяц</b> после сделки собственнику и арендатору — узнать, как идёт взаимодействие: получение обратной связи о качестве оказанной услуги, поздравление с заселением клиента.</li>
+        <li>Звонить далее <b>раз в 3–4 месяца</b> собственнику.</li>
+        <li><b>За 1 месяц до окончания договора аренды</b> позвонить собственнику и арендатору — узнать о дальнейших планах.</li>
+        <li>Поздравлять с существенными датами — день рождения — ключевых клиентов.</li>
+        <li>Рассылка клиенту и владельцу новых предложений по сотрудничеству.</li>
+      </ol>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Неоплата комиссии</h3>
+        <span class="src">слайд 33</span>
+      </div>
+      <p class="txt">В случае неоплаты клиентом комиссии чётко следуйте следующим правилам:</p>
+      <ol class="rules">
+        <li>Во всех моментах общения с клиентом чётко фиксировать сроки и следующий шаг.</li>
+        <li>Отчёт о работе отдать лично в руки, пояснив позицию компании, сделав акцент на пунктах договора и судебной практики «Миэль».</li>
+        <li>После обещаний заплатить с переносом первоначальных сроков оплаты брать расписку — гарантийное письмо от клиента.</li>
+        <li>Все переносы согласуются строго с руководителем.</li>
+        <li>Письмо — досудебная претензия.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="mod" id="m5">
+    <header>
+      <div class="eyebrow">Раздел 5</div>
+      <h2>Арендатор и показы</h2>
+      <p class="lede">Работа с арендатором. Входящие звонки принимает координатор, показы ведёт брокер, а решает всё письменная оферта.</p>
+    </header>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Особенности работы с арендатором</h3>
+        <span class="src">слайд 35</span>
+      </div>
+      <ul class="list">
+        <li>Умышленно или неумышленно, часто <b>сам клиент не знает, что ему конкретно надо.</b> Это правило не касается профессиональных инвесторов и сетевых компаний.</li>
+        <li>Вторая проблема — <b>занижение реального бюджета</b> на аренду и покупку. Это важно понимать, работая по предложению подходящих объектов. Предлагать необходимо все теоретически подходящие объекты.</li>
+        <li>При первом общении с клиентом важно узнать, какие объекты под данный запрос он уже рассматривал, чтобы не предлагать то, что он сам уже видел. Обязательно уточните, что в рассматриваемых объектах ему не подошло. Эту информацию также можно и нужно использовать для обратной связи собственнику и корректировок условий.</li>
+        <li>В первом общении важно позиционировать себя как <b>представителя собственника, управляющего активами клиентов.</b></li>
+        <li>После получения запроса или консультации потенциального клиента по конкретному объекту важно максимально быстро уведомить собственника о предложении объекта арендатору или инвестору.</li>
+        <li>Важно, чтобы время с момента первого контакта и показов объекта было минимальным. <b>Ключевой этап продаж — это показ и оферта</b>, соответственно важно как можно быстрее перевести клиента с общения по телефону к реальным показам и работе с объектами.</li>
+        <li>Клиент точно должен понимать свою выгоду работы с вами и продолжения общения, поскольку все хотят работать напрямую с лицом, принимающим решения о сделке.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Входящий звонок без указания помещения</h3>
+        <span class="src">слайд 36</span>
+      </div>
+      <p class="txt"><b>Главная цель:</b> принять уточнённый запрос, передать его брокеру, зафиксировав контактные данные клиента. <b>Цель:</b> подготовить предложение.</p>
+      <div class="script">
+        <div class="line line--b"><span class="who">Координатор</span>Добрый день! Ольга, координатор отдела продаж, чем я могу вам помочь?</div>
+        <div class="line line--note">Выслушать цель звонка</div>
+        <div class="line line--c"><span class="who">Клиент</span>Здравствуйте, меня зовут Иван Иванович, увидел ваше объявление по сдаче помещения в аренду. Могу ли я поинтересоваться о подробностях или посмотреть помещение?</div>
+        <div class="line line--b"><span class="who">Координатор</span>В нашей компании каждым направлением занимается профильный эксперт. Я передам ваш запрос профильному эксперту.</div>
+        <div class="line line--b"><span class="who">Координатор</span>По какому номеру телефона с вами связаться?</div>
+        <div class="line line--b"><span class="who">Координатор</span>Подскажите ваш e-mail — возможно, у эксперта есть подходящее помещение, он вам вышлет коммерческое предложение.</div>
+        <div class="line line--b"><span class="who">Координатор</span>Как к вам обращаться? Представьтесь, пожалуйста.</div>
+        <div class="line line--note">Записываем полное ФИО</div>
+        <div class="line line--b"><span class="who">Координатор</span>Вас интересует аренда или покупка?</div>
+        <div class="line line--b"><span class="who">Координатор</span>Какое помещение вас интересует: площадь? Тип помещения — торговое или офисное? Проходимость? Этаж? Отдельно стоящее здание? Отдельный вход?</div>
+        <div class="line line--b"><span class="who">Координатор</span>В какой срок Вы хотите найти помещение?</div>
+        <div class="line line--b"><span class="who">Координатор</span>Есть ли у вас ещё какие-то пожелания?</div>
+        <div class="line line--b"><span class="who">Координатор</span>Я зафиксировала всю информацию, сейчас передам её профильному эксперту. Он свяжется с вами в течение 30 минут. Спасибо за обращение. Хорошего дня.</div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Входящий звонок по конкретному помещению</h3>
+        <span class="src">слайд 37</span>
+      </div>
+      <p class="txt"><b>Главная цель:</b> принять уточнённый запрос, передать его брокеру, зафиксировав контактные данные клиента. <b>Цель:</b> подготовить предложение.</p>
+      <div class="script">
+        <div class="line line--b"><span class="who">Координатор</span>Сеть офисов недвижимости Миэль, <span class="slot">…</span>, чем могу помочь?</div>
+        <div class="line line--c"><span class="who">Клиент</span>Здравствуйте, меня зовут Иван Иванович, увидел ваше объявление по сдаче помещения в аренду. Могу ли я поинтересоваться о подробностях или посмотреть помещение?</div>
+        <div class="line line--b"><span class="who">Координатор</span>Этим помещением у нас занимается один из экспертов, его зовут <span class="slot">…</span>, сейчас я переведу звонок на его номер. Минуту, пожалуйста.</div>
+        <div class="line line--note">Если эксперт в офисе</div>
+        <div class="line line--b"><span class="who">Координатор</span>Его сейчас нет в офисе, но я могу передать ему всю информацию, и в ближайшее время он вам перезвонит. Будьте добры, укажите ваш номер телефона, адрес электронной почты.</div>
+        <div class="line line--c"><span class="who">Клиент</span>+7 <span class="slot">…</span>, <span class="slot">…</span>@yandex.ru</div>
+        <div class="line line--b"><span class="who">Координатор</span>Конечно, Иван Иванович. Мне нужно зайти в базу и посмотреть, кто занимается этим объектом, и пока я её открываю — ответьте, пожалуйста, на несколько вопросов. Где увидели рекламу? Под какое направление бизнеса подбираете помещение?</div>
+        <div class="line line--c"><span class="who">Клиент</span>На ул. Псковской, д. 29</div>
+        <div class="line line--b"><span class="who">Координатор</span>Хорошо. Всё зафиксировала, передам информацию эксперту. Он перезвонит вам в течение 30 минут. Спасибо, что обратились именно к нам!</div>
+        <div class="line line--c"><span class="who">Клиент</span>Спасибо! Жду Вашего звонка. До свидания!</div>
+        <div class="line line--b"><span class="who">Координатор</span>Всего доброго!</div>
+      </div>
+      <div class="ed">Фраза про базу — рабочий приём удержания. Пока «открывается база», клиент отвечает на два вопроса, которые иначе он бы проигнорировал: откуда пришёл и подо что ищет. Первое нужно маркетингу, второе — брокеру.</div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Звонок по заявке</h3>
+        <span class="src">слайд 38</span>
+      </div>
+      <p class="txt"><b>Главная цель:</b> собрать контакты, назначить встречу. <b>Цель:</b> подготовить предложение.</p>
+      <div class="script">
+        <div class="line line--b"><span class="who">Координатор</span>Сеть офисов недвижимости Миэль, <span class="slot">…</span>. Вам удобно сейчас разговаривать?</div>
+        <div class="line line--c"><span class="who">Клиент</span>Здравствуйте, спасибо, что перезвонили. Да, удобно.</div>
+        <div class="line line--b"><span class="who">Координатор</span>Дело в том, что Вы оставляли заявку на поиск коммерческого помещения на нашем сайте. Хотелось бы уточнить эту информацию.</div>
+        <div class="line line--c"><span class="who">Клиент</span>Хорошо.</div>
+        <div class="line line--b"><span class="who">Координатор</span>Мне необходимо <span class="slot">основные параметры помещения</span>.</div>
+        <div class="line line--b"><span class="who">Координатор</span>Зафиксировал информацию. В ближайшее время обработаем ваш запрос. Скажите, вам удобно получить ответ по телефону или электронной почте?</div>
+        <div class="line line--c"><span class="who">Клиент</span>+7 <span class="slot">…</span>, <span class="slot">…</span>@yandex.ru</div>
+        <div class="line line--b"><span class="who">Координатор</span>Хорошо. Я подготовлю подборку по помещениям и направлю вам её по почте. В какое время вам будет удобно посмотреть подходящий объект?</div>
+        <div class="line line--b"><span class="who">Координатор</span>Тогда я вам перезвоню, чтобы удостовериться, что письмо пришло, и договоримся о месте встречи, уточним время.</div>
+        <div class="line line--b"><span class="who">Координатор</span>Перезвоню вам в ближайшее время. Спасибо за обращение. Хорошего дня!</div>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Карточка запроса</h3>
+        <span class="src">слайды 36–38</span>
+      </div>
+      <p class="txt">Заполняется в любом из трёх сценариев входящего. Пустая строка здесь — это работа, которую потом придётся делать заново.</p>
+      <div class="check">
+        <label><input type="checkbox" id="c-r1"><span>Назначение</span></label>
+        <label><input type="checkbox" id="c-r2"><span>Площадь</span></label>
+        <label><input type="checkbox" id="c-r3"><span>Технические требования</span></label>
+        <label><input type="checkbox" id="c-r4"><span>Желаемая ставка аренды</span></label>
+        <label><input type="checkbox" id="c-r5"><span>Районы</span></label>
+        <label><input type="checkbox" id="c-r6"><span>Объекты, которые рассматривали, и что в них не устроило</span></label>
+        <label><input type="checkbox" id="c-r7"><span>Как планируется использовать помещение</span></label>
+        <label><input type="checkbox" id="c-r8"><span>Желаемые сроки въезда</span></label>
+        <label><input type="checkbox" id="c-r9"><span>Прочие пожелания</span></label>
+        <label><input type="checkbox" id="c-r10"><span>Дополнительно</span></label>
+        <label><input type="checkbox" id="c-r11"><span>С кем контактировать — ФИО</span></label>
+        <label><input type="checkbox" id="c-r12"><span>Удобный формат связи: телефон и email</span></label>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Подготовка к показу</h3>
+        <span class="src">слайд 39</span>
+      </div>
+      <p class="txt"><b>Главная цель:</b> провести показ помещений, подходящих под запрос клиента, и получить оферту по подходящему варианту. <b>Итог: подписание договора.</b></p>
+      <p class="txt"><b>Цели:</b> рассказать о рынке; отметить плюсы конкретного помещения; получить оферту.</p>
+
+      <div class="stats">
+        <div class="stat"><div class="v">10 минут</div><div class="k">за столько прибыть на показ до назначенного времени</div></div>
+        <div class="stat"><div class="v">3–5</div><div class="k">помещений показывать под запрос клиента: не менее трёх, лучше пять</div></div>
+        <div class="stat"><div class="v">30 минут</div><div class="k">интервал между показами, если объект показывается двум-трём клиентам в один день</div></div>
+      </div>
+
+      <ul class="list">
+        <li>Если собственник планирует присутствовать на показе — убедить его в важности проведения сделки по алгоритму «Миэль»: <b>через письменную оферту, без торга на объекте при первой встрече.</b> Проговорить с ним роли на показе.</li>
+        <li>При встрече вы должны соблюсти дресс-код и иметь при себе готовый анализ рынка, коммерческое предложение и именные визитки с папкой агента со всеми маркетинговыми материалами.</li>
+        <li>За день до показа необходимо сделать звонок и подтвердить его.</li>
+        <li>Убедитесь, что помещения готовы к показу.</li>
+        <li>Важно, чтобы арендаторы и покупатели знали, что помещение планируется к показу ещё другим клиентам.</li>
+        <li>По всем подходящим помещениям просить написать оферту для собственника.</li>
+        <li>По каждому показанному объекту подписывается акт показа у арендатора и собственника.</li>
+        <li>После показа взять подробную обратную связь: что подходит, что не подходит, — и ещё раз уточнить параметры запроса.</li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Переговоры</h3>
+        <span class="src">слайд 40</span>
+      </div>
+      <p class="txt"><b>Главная цель:</b> подписание договора на выгодных условиях для собственника.</p>
+      <p class="txt"><b>Цели:</b> сблизить позиции арендатора и собственника; подписать договор клиент — собственник.</p>
+      <ol class="rules">
+        <li>Прибыть на переговоры за 10 минут до начала, если позиция с собственником уже обговорена.</li>
+        <li>Проговорить с собственником предложение клиента и подготовить контроферту устно, определив те пункты, по которым мы готовы идти на корректировку, и те, по которым условия не меняются.</li>
+        <li>По итогам встречи подготовить резолюцию договорённостей и дать её на подпись всем сторонам.</li>
+        <li>После встречи отправить договоры на согласование клиенту.</li>
+      </ol>
+      <div class="warn">Обязательно зафиксировать в резолюции: о чём договорились, какие будут параметры сделки — стоимость или условия, сроки — и кто какие расходы по сделке берёт на себя.</div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Арендные каникулы</h3>
+        <span class="src">слайд 41</span>
+      </div>
+      <p class="txt">Арендные каникулы — это возможность использования арендатором помещения без арендной платы или оплаты по сниженной ставке. Как правило, арендные каникулы используются в случае, если сдаваемое помещение требует ремонта, реконструкции или перепланировки. Чаще всего арендные каникулы длятся 1–2 месяца.</p>
+      <ul class="list">
+        <li>Предоставляются <b>только при заключении среднесрочных и долгосрочных договоров.</b></li>
+        <li>Чаще всего используются в случае аренды офисов с состоянием отделки shell&amp;core — это помещения, которые сдаются без отделки.</li>
+        <li>Срок зависит от объёма площадей арендатора, от сроков начала аренды и готовности помещений. При этом, как правило, они превышают необходимый срок отделки помещений.</li>
+        <li>Во время арендных каникул правоотношения сторон квалифицируются как безвозмездное пользование.</li>
+        <li>Юридически это может быть оформлено двумя путями: либо условия арендных каникул фиксируются в договоре аренды, либо на время арендных каникул составляется дополнительное соглашение к договору аренды.</li>
+        <li>Арендные каникулы касаются <b>только оплаты аренды, но не оплаты коммунальных услуг.</b></li>
+      </ul>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Клиент приводит клиента</h3>
+        <span class="src">слайд 42</span>
+      </div>
+      <p class="txt">Для нас нет маленьких и больших, важных и неважных клиентов — каждый клиент важен для компании. Успех маленького клиента — это сигнал большому, что мы работаем качественно.</p>
+      <p class="txt">По статистике один довольный клиент приводит двух, а недовольный уводит десятерых.</p>
+      <div class="stats">
+        <div class="stat"><div class="v">+2</div><div class="k">клиента приводит один довольный клиент</div></div>
+        <div class="stat"><div class="v">−10</div><div class="k">клиентов уводит один недовольный</div></div>
+      </div>
+      <p class="txt">В случае некорректной работы с клиентом и наличия претензий в адрес компании важно свести негатив клиента как минимум к нейтральной ситуации, признав ошибки и скорректировав работу по проекту.</p>
+    </div>
+  </section>
+
+  <section class="mod" id="m6">
+    <header>
+      <div class="eyebrow">Раздел 6</div>
+      <h2>Тренажёр и тест</h2>
+      <p class="lede">Возражение прилетает без предупреждения, поэтому ответ должен быть готов до звонка, а не во время него.</p>
+    </header>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Тренажёр возражений</h3>
+        <span class="src">от редактора · по слайдам 15–16, 20–21</span>
+      </div>
+      <p class="txt">Читаешь возражение, вслух формулируешь ответ и только потом раскрываешь эталон. Полные формулировки — в разделах 3.</p>
+
+      <details class="dr"><summary>«Какая у вас комиссия?»</summary><div class="dr__in"><p class="txt">Стоимость определяется ситуацией и условиями. Нужна предварительная оценка и маркетинговая стратегия — делаем бесплатно. Предлагаю встретиться: после оценки скажу точно по оплате и спрогнозирую сроки.</p></div></details>
+      <details class="dr"><summary>«Я работаю с другими»</summary><div class="dr__in"><p class="txt">Уточняем: агентство или частное лицо, какие условия, подписан ли эксклюзив. Если эксклюзив — заканчиваем разговор. Если нет — «никто не запрещает работать с несколькими компаниями и сравнить качество услуг» и двигаем к встрече.</p></div></details>
+      <details class="dr"><summary>«Я подумаю»</summary><div class="dr__in"><p class="txt">Какой вопрос больше всего заставляет задуматься: сроки, стоимость услуг, не раскрыта выгода? Предлагаю встретиться сегодня или завтра и обсудить вместе.</p></div></details>
+      <details class="dr"><summary>«Я не работаю с агентами»</summary><div class="dr__in"><p class="txt">По телефону: «Я не предлагаю со мной работать, я предлагаю показать мне помещение». На встрече: «Работая самостоятельно, вы можете попасть в невыгодную ситуацию. То, что для вас проект, для нас уже операция».</p></div></details>
+      <details class="dr"><summary>«Я планирую сдавать объект самостоятельно»</summary><div class="dr__in"><p class="txt">Нет сделки — нет комиссии, платите только после факта. Активность просмотра объявлений — первые две недели, дальше помещение теряет в стоимости, и это ваши деньги.</p></div></details>
+      <details class="dr"><summary>«Не хочу платить лишние деньги»</summary><div class="dr__in"><p class="txt">С нами быстрее и выгоднее, к нам идёт поток заявок, плюс правильный и безопасный договор. В разрезе одной ставки кажется дорого, в долгосроке выгода ощутима — детали по телефону не раскроешь, давайте встретимся.</p></div></details>
+      <details class="dr"><summary>«Все работают на 50%»</summary><div class="dr__in"><p class="txt">Сначала отделяем цену от остального: «условия устраивают, остался вопрос цены, верно?» Дальше — работающие на 50% используют ограниченный набор инструментов, это приводит к простою и потере прибыли клиентом.</p></div></details>
+      <details class="dr"><summary>«Дорого — 100%»</summary><div class="dr__in"><p class="txt">Месячная арендная ставка — стандарт работы на рынке коммерческой недвижимости. На других условиях качественную услугу оказать не представляется возможным.</p></div></details>
+      <details class="dr"><summary>«Мне не нужен ваш баннер»</summary><div class="dr__in"><p class="txt">Размещение всех наших материалов сокращает сроки экспозиции и оградит вас от бессмысленных звонков агентов и узнаваек.</p></div></details>
+      <details class="dr"><summary>«Мне надо подумать» — на встрече</summary><div class="dr__in"><p class="txt">Если нужно посоветоваться с партнёрами — организуем совместную встречу в среду или четверг. Плюс правило: нет сделки — нет комиссии.</p></div></details>
+      <details class="dr"><summary>«Договор связывает мне руки»</summary><div class="dr__in"><p class="txt">Без договора не можем выставить объект на маркетинг и не можем предложить его сетевым компаниям. «Договор без силы — бессилен, договариваться лучше на берегу». Текущих клиентов собственника прописываем в договоре и комиссию по ним не берём.</p></div></details>
+      <details class="dr"><summary>«Арендатор через месяц съедет»</summary><div class="dr__in"><p class="txt">Подберём другого — решение всегда за вами; потребуем от арендатора первый и последний месяц; по эксклюзиву даём гарантию 3 месяца и меняем арендатора бесплатно.</p></div></details>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Тест: допуск к работе</h3>
+        <span class="src">от редактора · только факты из книги</span>
+      </div>
+      <p class="txt">Двадцать вопросов. Ответ засчитывается один раз — как в жизни.</p>
+      <div class="score" id="score">Верно 0 из 0 · всего 20</div>
+
+      <div class="quiz">
+        <div class="q"><div class="qt"><span class="qn">1.</span>Сколько времени выделяется на первый звонок?</div><div class="opts">
+          <button type="button" data-ok="1">5 минут</button><button type="button">15 минут</button><button type="button">30 минут</button></div>
+          <div class="qx" hidden>Раздел 3: на звонок выделяется 5 минут, его цель — не продать услугу, а назначить встречу.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">2.</span>В какой момент спрашивают «вы собственник помещения или его представитель»?</div><div class="opts">
+          <button type="button">В самом начале, чтобы не тратить время</button><button type="button" data-ok="1">В последнюю очередь, после всех вопросов по помещению</button><button type="button">Не спрашивают вообще</button></div>
+          <div class="qx" hidden>Раздел 3: последовательность важна. Раскроешь сразу, что ты агент, — не узнаешь ничего о помещении и не добавишь его в базу.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">3.</span>Сколько помещений рассматривает арендатор или покупатель перед принятием решения?</div><div class="opts">
+          <button type="button">2–3</button><button type="button" data-ok="1">6–10</button><button type="button">15–20</button></div>
+          <div class="qx" hidden>Раздел 2, особенности рынка.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">4.</span>Какой срок окупаемости желает покупатель объекта?</div><div class="opts">
+          <button type="button">2–3 года</button><button type="button" data-ok="1">В среднем от 5 до 7 лет</button><button type="button">10–12 лет</button></div>
+          <div class="qx" hidden>Раздел 2: покупателю интересен финансовый поток, генерируемый объектом.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">5.</span>Какой дисконт возможен при продаже помещения без арендатора?</div><div class="opts">
+          <button type="button">до 10%</button><button type="button">до 20%</button><button type="button" data-ok="1">до 30%</button></div>
+          <div class="qx" hidden>Раздел 2. А до 20% — это дисконт за плохое состояние объекта, не путать.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">6.</span>Сколько по книге продаётся объект, выставленный по рыночной цене?</div><div class="opts">
+          <button type="button">до 2–4 месяцев</button><button type="button" data-ok="1">до 6–12 месяцев</button><button type="button">до 12+ месяцев</button></div>
+          <div class="qx" hidden>Раздел 2: 2–4 месяца — это продажа ниже рынка, 12+ — выше рынка.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">7.</span>Какой мультипликатор к сроку экспозиции у крупного формата при аренде?</div><div class="opts">
+          <button type="button" data-ok="1">1,45</button><button type="button">1,6</button><button type="button">2,0</button></div>
+          <div class="qx" hidden>Раздел 2: в аренде 1,45, в продаже 1,6.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">8.</span>Какую долю звонков ловит собственная реклама собственника — баннер и «Авито»?</div><div class="opts">
+          <button type="button" data-ok="1">10–20%</button><button type="button">40–50%</button><button type="button">70–80%</button></div>
+          <div class="qx" hidden>Раздел 3, аргументы при привлечении по телефону.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">9.</span>На какой срок в большинстве случаев заключается договор аренды?</div><div class="opts">
+          <button type="button">на 6 месяцев</button><button type="button" data-ok="1">на 11 месяцев</button><button type="button">на 3 года</button></div>
+          <div class="qx" hidden>Раздел 1: свыше 11 месяцев — уже долгосрочный договор, он регистрируется и требует госпошлины.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">10.</span>Кто платит комиссию при аренде офиса?</div><div class="opts">
+          <button type="button" data-ok="1">Собственник — для арендатора и покупателя услуги бесплатны</button><button type="button">Арендатор</button><button type="button">Пополам</button></div>
+          <div class="qx" hidden>Раздел 1. Исключение — сетевые компании и те, кто заключил с нами договор на поиск объекта.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">11.</span>Сколько у клиента есть времени на подписание акта сдачи-приёмки работ?</div><div class="opts">
+          <button type="button" data-ok="1">1 день с момента получения</button><button type="button">3 дня</button><button type="button">Срок не установлен</button></div>
+          <div class="qx" hidden>Раздел 4, сдача-приёмка работ.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">12.</span>Через сколько дней после подписания договора аренды клиент перечисляет вознаграждение?</div><div class="opts">
+          <button type="button">в день подписания</button><button type="button" data-ok="1">в течение 3–5 дней</button><button type="button">в течение месяца</button></div>
+          <div class="qx" hidden>Раздел 4.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">13.</span>Какую гарантию даёт компания по эксклюзивному договору, если арендатор съедет?</div><div class="opts">
+          <button type="button">1 месяц</button><button type="button" data-ok="1">3 месяца — находим другого бесплатно</button><button type="button">Гарантий нет</button></div>
+          <div class="qx" hidden>Раздел 3, ответ на возражение «арендатор через месяц съедет».</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">14.</span>На какой срок арендаторы из акта представления закрепляются за агентством после расторжения договора?</div><div class="opts">
+          <button type="button">до 3 месяцев</button><button type="button">до 6 месяцев</button><button type="button" data-ok="1">до 9 месяцев</button></div>
+          <div class="qx" hidden>Раздел 4: и в случае сделки комиссию компании необходимо будет оплатить.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">15.</span>В какой доле случаев истинная причина расторжения договора — некачественная работа с собственником?</div><div class="opts">
+          <button type="button">20%</button><button type="button">40%</button><button type="button" data-ok="1">60%</button></div>
+          <div class="qx" hidden>Раздел 4: а не отсутствие арендаторов. Отсутствие арендаторов не может быть причиной расторжения.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">16.</span>Сколько помещений следует показывать под запрос клиента?</div><div class="opts">
+          <button type="button">одно, самое подходящее</button><button type="button" data-ok="1">не менее 3, лучше 5</button><button type="button">все, что есть в базе</button></div>
+          <div class="qx" hidden>Раздел 5, подготовка к показу.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">17.</span>В течение какого времени эксперт должен перезвонить по входящему обращению?</div><div class="opts">
+          <button type="button" data-ok="1">30 минут</button><button type="button">2 часа</button><button type="button">в течение дня</button></div>
+          <div class="qx" hidden>Раздел 5: это обещание координатор даёт клиенту вслух.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">18.</span>Когда можно предлагать собственнику корректировку цены?</div><div class="opts">
+          <button type="button">сразу при подписании договора</button><button type="button" data-ok="1">не ранее первых двух недель после выставления в маркетинг</button><button type="button">через три месяца</button></div>
+          <div class="qx" hidden>Раздел 4: дальше отчёт и рекомендации — раз в две недели.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">19.</span>Клиент отказался подписать акт осмотра. Что делаем?</div><div class="opts">
+          <button type="button">показываем дальше, акт не главное</button><button type="button" data-ok="1">с таким клиентом дальше не работаем; у собственника акт подписываем обязательно</button><button type="button">подписываем акт сами за него</button></div>
+          <div class="qx" hidden>Раздел 4, правила работы с собственниками.</div></div>
+
+        <div class="q"><div class="qt"><span class="qn">20.</span>Собственник просит скидку с агентского вознаграждения. Что делаем?</div><div class="opts">
+          <button type="button">даём скидку, чтобы удержать объект</button><button type="button" data-ok="1">не торгуемся — на размер вознаграждения скидок не делаем</button><button type="button">решает брокер на месте</button></div>
+          <div class="qx" hidden>Раздел 4, правило 5. Аргументы против скидки — в возражении «все работают на 50%».</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mod" id="m7">
+    <header>
+      <div class="eyebrow">Раздел 7</div>
+      <h2>Шпаргалка и библиотека</h2>
+      <p class="lede">Один экран, который держат перед глазами во время звонка, и список книг из оригинала.</p>
+    </header>
+
+    <div class="sheet">
+      <h3>Первый звонок — на один экран</h3>
+      <p class="mini">Цель — встреча. Время — 5 минут. Сделай скриншот и держи перед глазами.</p>
+
+      <h4>1. Открытие</h4>
+      <p class="say">«Добрый день. Я звоню по объявлению — объект, адрес, актуально ещё? Вам удобно сейчас разговаривать?»</p>
+
+      <h4>2. Девять вопросов по помещению</h4>
+      <ol>
+        <li>Площадь</li>
+        <li>Цена за квадратный метр</li>
+        <li>Коммунальные платежи: в ставке или отдельно</li>
+        <li>Отделка: чистовая, черновая, получистовая</li>
+        <li>Сигнализация, кондиционирование, видеонаблюдение</li>
+        <li>Планировка: свободная, кабинетная, смешанная</li>
+        <li>Высота потолков</li>
+        <li>Электрическая мощность и фазы: 2 фазы — 220 В, 3 фазы — 380 В</li>
+        <li>Давно ли сдаётся и есть ли интересанты</li>
+      </ol>
+
+      <h4>3. И только теперь</h4>
+      <p class="say">«Вы собственник помещения или его представитель?»</p>
+
+      <h4>4. Закрытие на встречу</h4>
+      <p class="say">«Я специалист по направлению… К нам постоянно поступают запросы, подходящие под формат вашего помещения. Предлагаю встретиться, чтобы я сделал несколько фотографий и осмотрел помещение лично, а в дальнейшем предложил его потенциальным арендаторам!»</p>
+
+      <div class="warn">Не называть сроков, цен и конкретных арендаторов. Не врать. Цель звонка одна — встреча.</div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Цифры, которые надо знать наизусть</h3>
+        <span class="src">сводка по книге</span>
+      </div>
+      <div class="tw">
+        <table>
+          <thead><tr><th>Показатель</th><th>Значение</th></tr></thead>
+          <tbody>
+            <tr><td>Первый звонок</td><td class="num">5 минут</td></tr>
+            <tr><td>Первая встреча</td><td class="num">30–40 минут</td></tr>
+            <tr><td>Подготовка ко второй встрече</td><td class="num">2 дня</td></tr>
+            <tr><td>Договор на представление интересов</td><td class="num">от 6 месяцев</td></tr>
+            <tr><td>Сокращение простоя объекта</td><td class="num">50–65%</td></tr>
+            <tr><td>Площадок в маркетинговом плане</td><td class="num">более 15</td></tr>
+            <tr><td>Подбор объектов по заявке</td><td class="num">2 рабочих дня</td></tr>
+            <tr><td>Перезвон эксперта по входящему</td><td class="num">30 минут</td></tr>
+            <tr><td>Прибыть на показ и переговоры заранее</td><td class="num">10 минут</td></tr>
+            <tr><td>Гарантия по эксклюзиву</td><td class="num">3 месяца</td></tr>
+            <tr><td>Закрепление клиентов после расторжения</td><td class="num">до 9 месяцев</td></tr>
+            <tr><td>Отчёт собственнику</td><td class="num">каждые 2 недели</td></tr>
+            <tr><td>Арендные каникулы</td><td class="num">1–2 месяца</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="blk">
+      <div class="hd">
+        <h3>Рекомендованная литература</h3>
+        <span class="src">слайд 43</span>
+      </div>
+      <ul class="list">
+        <li>«Продажа и переговоры» — С. Азимов</li>
+        <li>«Сначала скажи нет» — Д. Кэмп</li>
+        <li>«Я слышу вас насквозь» — М. Гоулстон, и другие его книги</li>
+        <li>«Договориться можно обо всём» — Г. Кеннеди</li>
+        <li>«Работа с возражениями: 200 приёмов продаж для холодных звонков и личных встреч» — Д. Ткаченко</li>
+        <li>«Тайм-драйв» — Г. Архангельский</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <footer class="foot">
+    <p><b>Источник:</b> корпоративная «Книга продаж», отдел коммерческой недвижимости, 43 слайда. Девять слайдов свёрстаны в исходнике картинками и распознаны машинно — опечатки распознавания выправлены, спорные места помечены прямо в тексте.</p>
+    <p>Формулировки скриптов и ответов на возражения приведены дословно. Пояснительные абзацы переписаны для читаемости, ни один пункт исходника при этом не удалён. Всё, что добавлено сверх книги, помечено меткой «от редактора».</p>
+  </footer>
+
+</div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---- theme toggle ---- */
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem("kp-theme"); } catch (e) {}
+  if (saved) root.setAttribute("data-theme", saved);
+
+  document.getElementById("theme").addEventListener("click", function () {
+    var isDark = root.getAttribute("data-theme") === "dark" ||
+      (!root.getAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    var next = isDark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("kp-theme", next); } catch (e) {}
+  });
+
+  /* ---- checklist persistence ---- */
+  var boxes = document.querySelectorAll(".check input[type=checkbox][id]");
+  boxes.forEach(function (b) {
+    try { if (localStorage.getItem("kp-" + b.id) === "1") b.checked = true; } catch (e) {}
+    b.addEventListener("change", function () {
+      try { localStorage.setItem("kp-" + b.id, b.checked ? "1" : "0"); } catch (e) {}
+    });
+  });
+
+  document.getElementById("reset").addEventListener("click", function () {
+    boxes.forEach(function (b) {
+      b.checked = false;
+      try { localStorage.removeItem("kp-" + b.id); } catch (e) {}
+    });
+  });
+
+  /* ---- quiz ---- */
+  var right = 0, answered = 0;
+  var total = document.querySelectorAll(".quiz .q").length;
+  var score = document.getElementById("score");
+
+  document.querySelectorAll(".opts button").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = btn.closest(".q");
+      if (box.dataset.done) return;
+      box.dataset.done = "1";
+      answered++;
+      var good = btn.dataset.ok === "1";
+      if (good) right++;
+      box.querySelectorAll(".opts button").forEach(function (b) {
+        b.disabled = true;
+        if (b.dataset.ok === "1") b.classList.add("ok");
+        else if (b === btn) b.classList.add("no");
+      });
+      var ex = box.querySelector(".qx");
+      if (ex) ex.hidden = false;
+      if (score) score.textContent = "Верно " + right + " из " + answered + " · всего " + total;
+    });
+  });
+
+  /* ---- search: filter blocks ---- */
+  var find = document.getElementById("find");
+  var blocks = Array.prototype.slice.call(document.querySelectorAll(".blk, .sheet"));
+  var mods = Array.prototype.slice.call(document.querySelectorAll(".mod"));
+
+  find.addEventListener("input", function () {
+    var q = find.value.trim().toLowerCase();
+    if (q.length < 2) {
+      blocks.forEach(function (b) { b.classList.remove("hidden"); });
+      mods.forEach(function (m) { m.classList.remove("hidden"); });
+      return;
+    }
+    blocks.forEach(function (b) {
+      var hit = b.textContent.toLowerCase().indexOf(q) !== -1;
+      b.classList.toggle("hidden", !hit);
+    });
+    mods.forEach(function (m) {
+      var any = m.querySelector(".blk:not(.hidden), .sheet:not(.hidden)");
+      m.classList.toggle("hidden", !any);
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
